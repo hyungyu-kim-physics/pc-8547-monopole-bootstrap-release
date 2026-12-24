@@ -1,0 +1,1795 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,longtable,booktabs,array}
+\usepackage[hidelinks,pdfauthor={Hyungyu Kim},pdftitle={Certified Monopole Bounds and Finite-Derivative Obstructions in the Three-Dimensional Conformal Bootstrap}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000
+\pagestyle{myheadings}
+\markright{\small PC-8547 \qquad Monopole bounds and finite derivatives}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Certified Monopole Bounds and Finite-Derivative\\[3pt]
+Obstructions in the Three-Dimensional\\[3pt] Conformal Bootstrap\par}
+\medskip
+{\large Hyungyu Kim\par}
+{\small Department of Physics, KAIST, Daejeon 34141, Korea\par}
+\end{center}
+\begin{abstract}
+We study the charge-two symmetric traceless scalar in the operator product of two charge-one monopoles in three dimensions. For external dimension \(1/2\le d\le 1.08775\), we prove that this channel contains a scalar below dimension three. At \(d=1.105\), a positive solution with 252 primaries and their full descendant towers satisfies crossing through derivative order thirteen with a scalar gap of three.
+More generally, at every finite order the nine-channel crossing equations admit a gap strictly above the generalized free value \(2d\), uniformly on compact subsets of \(d>1/2\). We give two proofs by establishing that the generalized free spectrum spans the projected derivative space. We also show how Casimir moments certify positivity when individual descendant terms have negative sign. Whether the doubled monopole is relevant in four-flavor QED remains open.
+\end{abstract}
+
+\section{Introduction}
+In the Dirac spin liquid on the kagome lattice, a symmetry-allowed perturbation inserts \(4\pi\) of gauge flux. Its renormalization group eigenvalue at the putative fixed point is \(3-\Delta_{TT}\) for the corresponding scalar of dimension \(\Delta_{TT}\). The sign tests stability against this perturbation. We address this question for noncompact QED with four two-component fermions, as posed in Physics Commons PC-8547~\cite{pc}. We use the charge-one monopole dimension \(d\) as an external input.
+
+Two results delimit what one four-point function can tell us. Up to \(d=1.08775\), crossing forces a relevant charge-two scalar. At \(d=1.105\), derivatives through order thirteen cannot force this conclusion, even if all conformal blocks are known exactly. Here TT denotes the symmetric traceless channel in each factor of the real tensor basis of Section~\ref{sec:cross}. The bound concerns a scalar that couples to the monopole pair. Its existence also bounds the bottom of the full channel.
+
+Chester and Pufu~\cite{cp} formulated the monopole bootstrap. At order 27, He, Rong and Su~\cite[Sec.~II C, Fig.~2(b)]{hrs} reported the numerical condition \(d>1.105\) assuming a TT scalar dimension strictly above three. Our endpoint is 0.01725 lower. The certificate excludes equality at three throughout a continuous interval and covers unbounded exchanged dimension and spin. The obstruction at order thirteen is compatible with their higher-order result.
+
+Theorem~\ref{th:C} identifies a limitation at \emph{every} finite order. In the projected crossing space the generalized free solution has enough strictly coupled primary families to absorb small changes of the lowest TT scalar dimension. We prove the requisite spanning property in two limits, first at fixed spin-to-dimension ratio and then at fixed spin. Neither proof assumes that the cone of finite positive sums is closed.
+
+Reehorst~\cite[Secs.~4--6, pp.~64--66]{ree} developed rigorous region tests and finite positive witnesses for truncated linear programs. We bound the change in a positive solution when finite block expansions are replaced by their infinite sums. On the exclusion side, linear relations among omitted descendants let us treat their contributions as a signed sum.
+
+\paragraph{Verification.}
+The polynomial paths and primary supports accompany the paper. The repository README maps each claim to the relevant tests. After installing the dependencies, run \texttt{bash verification/all.sh}. No numerical optimizer is needed.
+
+\subsection{Main results}\label{main-results}
+
+\begin{theorem}[Closed-gap exclusion]\label{th:A}
+Assume a three-dimensional unitary CFT with a unique
+vacuum, a convergent reflected OPE, bosonic permutations and a scalar of
+dimension \(d\) in the charge-one vector of
+\((SO(6)\times U(1))/\mathbb Z_2\). Let \(\Delta_{TT}\) denote the
+infimum over spin-zero charge-two primaries in the symmetric traceless
+\(\mathbf{20}'\) with nonzero coupling to that pair. Then
+
+\begin{equation}
+\boxed{\tfrac12\le d\le 1.08775\quad\Longrightarrow\quad\Delta_{TT}<3.}
+\end{equation}
+\end{theorem}
+
+This bounds the full channel infimum as well, since additional primaries
+can only lower it. We impose no numerical Ward coefficients, neutral gap
+or large-flavor approximation. Sections \ref{sec:cross}--\ref{sec:path}
+give the proof and the interval decomposition.
+
+\begin{theorem}[Positive finite jets]\label{th:B}
+Let \(b_\Lambda\) denote the infimum of \(d\ge0.95\)
+admitting positive full conformal block solutions to all crossing jets
+through total derivative order \(\Lambda\) at TT scalar gap three, with
+only the identity fixed. At \(d=1.105\) a positive solution with 252
+primary contributions and all their descendants exists through order thirteen.
+The lower bounds in the table are inclusive and the upper bounds strict.
+\end{theorem}
+See Sections \ref{sec:primal} and \ref{sec:gff}.
+
+\begin{longtable}[]{@{}lrrl@{}}
+\toprule\noalign{}
+Order & Lower bound & Upper bound & Source \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+9 & 1.020 & 1.028 & dual and primal \\
+11 & 1.030 & 1.070 & dual and primal \\
+13 & 1.06038 & 1.095 & dual and primal \\
+15, 17 & 1.06038 & 1.5 & nesting and finite-order theorem \\
+19, 21, 23 & 1.08775 & 1.5 & dual and finite-order theorem \\
+\end{longtable}
+
+\begin{theorem}[Uniform finite-order obstruction]\label{th:C}
+Fix a finite
+derivative order \(\Lambda\) and a nonempty compact
+\(I\subset(1/2,\infty)\). For the crossing system of Theorem B, allowing
+all \(d\in I\) and replacing the imposed gap three by
+\(2d+\epsilon_{\Lambda,I}\), there exists a single
+\(\epsilon_{\Lambda,I}>0\) for which a finite positive solution exists
+at every \(d\in I\). The solution may depend on \(d\). The margin need
+not persist as \(\Lambda\) increases.
+\end{theorem}
+
+\begin{theorem}[Signed continuation]\label{th:D}
+For equal external scalar
+dimensions in integer spacetime dimension \(D\ge3\), take a long scalar
+or a unitary spinning exchanged family and a cost bounded by
+\(C(1+E)^L\). At fixed horizon, adding angular Casimir rows can only
+raise the lower bound on its action. With \(q=r_0^2<1\) the weighted
+absolute tail beyond step \(K\) is \(O_{D,L,q}(C(K+1)^{L+D-2}q^{K+1})\)
+with the weight specified in Section \ref{sec:dim}. The finite minima
+converge to the true family action if ranks eventually become full at
+every fixed step. As a separate application in three dimensions, a
+Hermitian scalar of dimension in \([0.519,0.521]\) has a nonidentity
+scalar below two in its self OPE under the hypotheses of Section
+\ref{sec:scalar}.
+\end{theorem}
+
+\section{Monopole representations and crossing}\label{sec:cross}
+
+\subsection{Crossing in a real basis}\label{crossing-in-a-real-basis}
+
+Write \(V_i=(X_{i1}+iX_{i2})/\sqrt2\) with six complex charge-one
+scalars. Normalize the twelve real components by
+\(\langle X_I(x)X_J(0)\rangle=\delta_{IJ}|x|^{-2d}\). Use the connected
+quotient and charge conjugation acting as reflection of the second
+index, up to an orthogonal flavor transformation. This gives the
+\(O(6)\times O(2)\) tensor basis at rank four. No rank-four epsilon of
+SO(6) occurs. Without independent charge conjugation one may average the
+tensor correlator over the reflected copy. The resulting positive
+crossing solution retains any common charged gap, as conjugate operators
+have equal dimension. The certificate needs only this averaged solution.
+
+Strip \((|x_{12}||x_{34}|)^{-2d}\). For each factor of dimension \(N\) put
+\(X=\delta_{12}\delta_{34},Y=\delta_{13}\delta_{24},Z=\delta_{14}\delta_{23}\)
+(indices denote legs). The projectors in reflected order \((12;43)\) are
+
+\begin{equation}
+P_S=X/N,\qquad P_T=(Z+Y)/2-X/N,\qquad P_A=(Z-Y)/2.
+\end{equation}
+ Expand the
+reduced tensor as \(\sum_{R,B}P_R^{(6)}P_B^{(2)}G_{RB}\), both labels
+ordered \(S\),\(T\),A. It has identity coefficient 12 in SS. In the charge basis
+contract with \(e_\pm=(1,\pm i)/\sqrt2\), for which the bilinear pairs
+opposite signs only. Thus for each \(R\) the orderings \(++--,+-+-,+--+\)
+give respectively \(G_{RT},(G_{RS}+G_{RA})/2,(G_{RS}-G_{RA})/2\). Other
+neutral total orderings follow by conjugation. Unbalanced correlators
+vanish. The two neutral channels \(S\),A have opposite conjugation parity,
+and \(T\) carries charges \(\pm2\). Bose exchange fixes spin parity to the
+number of A indices modulo two. In particular the TT channel is exactly
+the even-spin charged symmetric traceless channel. Projection with a
+unit traceless symmetric kagome tensor gives this same function.
+
+Use \(u=z\bar z,v=(1-z)(1-\bar z)\), the squared distance ratios
+\(x_{12}^2x_{34}^2/(x_{13}^2x_{24}^2)\) and
+\(x_{14}^2x_{23}^2/(x_{13}^2x_{24}^2)\). Swapping legs 1,3 exchanges
+\(X\),Z, fixing Y. Substitution gives
+
+\begin{equation}
+u^{-d}G(u,v)=v^{-d}C G(v,u),\qquad C=K_6\otimes K_2,
+\end{equation}
+
+
+\begin{equation}
+K_N=\begin{pmatrix}
+1/N&(N+1)/2-1/N&(N-1)/2\\
+1/N&1/2-1/N&-1/2\\
+1/N&-1/2-1/N&1/2
+\end{pmatrix}.
+\end{equation}
+ The other elementary exchange 1,2 acts by
+\((u,v)\mapsto(u/v,1/v)\) with spin parity above. Exchanging 3,4 is
+identical. These transpositions generate all permutations.
+
+\section{Three-dimensional partial
+multiplets}\label{three-dimensional-partial-multiplets}
+
+\subsection{Derivation}\label{derivation}
+
+Use identical external dimensions, space dimension three, and the
+reflected tensor normalization in the main text. With
+\(D_z=z^2(1-z)\partial_z^2-z^2\partial_z\), the quadratic Casimir acting
+on the first two insertions gives
+
+\begin{equation}
+[2D_z+2D_{\bar z}+2z\bar z((1-z)\partial_z-(1-\bar z)\partial_{\bar z})/(z-\bar z)]g=C(\Delta,\ell)g,
+\end{equation}
+
+where \(C(E,j)=E(E-3)+j(j+1)\). This is the equal-external-dimension
+scalar equation, in the conventions of Hogervorst and Rychkov~\cite[Secs.~2--3]{hr}. The implementation clears its denominators before matching
+powers.
+
+Set \(z=4w/(1+w)^2\), \(w=r e^{i\theta}\), \(\eta=\cos\theta\),
+\(q=r^2\), \(R=r\partial_r\), \(A=2\eta^2-1\),
+\(B=2\eta(1-\eta^2)\partial_\eta\), \(H=1-2Aq+q^2\). Under the
+substitution, \(z\partial_z=(1+w)(R-i\partial_\theta)/(2(1-w))\) and the
+conjugate derivative has the opposite sign of \(i\). Collecting second
+derivatives, zeroth-order-in-q first derivatives and remaining first
+derivatives gives
+
+\begin{equation}
+D=R(R-3)-\partial_\eta[(1-\eta^2)\partial_\eta]+4q\left[\frac{(q-A)R+B}{H}-\frac{R}{2(1-q)}\right].
+\end{equation}
+
+In particular the homogeneous part is diagonal on \(r^E P_j(\eta)\). The
+regular OPE branch is \(g=r^\Delta\sum_{k\ge0}q^k v_k\), \(v_0=P_\ell\).
+Write \(L_k P_j=[C(\Delta+2k,j)-C(\Delta,\ell)]P_j\), \(E_k=\Delta+2k\).
+Multiply \((D-C)g\) by \(H(1-q)\). Equating the coefficient at level
+\(2k\) gives \(L_k v_k=\sum_{i=1}^3 W_i(k-i)v_{k-i}\) with negative
+subscripts omitted, where 
+\begin{equation}
+\begin{aligned}
+W_1(m)&=(1+2A)L_m+4[(A+1/2)E_m-B],\\
+W_2(m)&=-(1+2A)L_m+4[-(1+2A)E_m+B],\\
+W_3(m)&=L_m+6E_m.
+\end{aligned}
+\end{equation}
+ For example the second and third terms in the radial
+part follow from \((A-q)(1-q)+H/2=A+1/2-(1+2A)q+3q^2/2\). This step
+matters for the signs. In the basis with output spins \(j-2,j,j+2\) put
+\(u=j+1/2\). The column of \(A\) is
+
+\begin{equation}
+a=\left(\frac{j(j-1)}{2u(u-1)},\frac1{4(u-1)(u+1)},\frac{(j+1)(j+2)}{2u(u+1)}\right),
+\end{equation}
+
+and \(B\) has entries \(a\) multiplied componentwise by
+\((j+1,2j(j+1),-j)\). Both follow by applying
+\((2j+1)\eta P_j=(j+1)P_{j+1}+jP_{j-1}\) and
+\((1-\eta^2)P'_j=j(P_{j-1}-\eta P_j)\).
+
+At even level \(n>0\), \(|j-\ell|\le n\), \(j\equiv\ell\pmod2\),
+\(j\ge0\). For spinning primaries,
+\(L_{n/2}\ge n(2\ell+n-1)+j(j+1)-\ell(\ell+1)\) is strictly positive.
+For \(n\le\ell\) use \(j\ge\ell-n\) to obtain \(2n(n-1)\). For
+\(n>\ell\) discard \(j(j+1)\) and use monotonicity in \(\ell\) on
+\([0,n-1]\). At conservation the level-one divergence is null. Its
+matrix element vanishes for equal dimensions as seen from the usual
+z-recursion factor \((\Delta-\ell-1)^2\) divided by a linear vanishing
+denominator. The radially even recurrence stays regular, and the
+conserved irreducible block solves the same equation with the same
+leading data, hence agrees by uniqueness. No independent null family is
+added. This argument does not set every nonmaximal radial spin to zero.
+
+For a scalar \(\Delta>1/2\), denominators are positive. At
+\(\Delta=1/2\) the null Laplacian prohibits a nonzero
+identical-dimension three-point coupling. Its position dependence in the
+exchanged coordinate is proportional to
+\(|x-x_1|^{-1/2}|x-x_2|^{-1/2}\), whose Laplacian divided by itself
+equals \(-|x_1-x_2|^2/(4|x-x_1|^2|x-x_2|^2)\). The pole in the long
+block must be kept on approaching this endpoint.
+
+\subsection{Hierarchy and exact tail
+rule}\label{hierarchy-and-exact-tail-rule}
+
+For an even cutoff \(N\) retain one sum of the weighted jets through
+level \(N\) per allowed primary. The relative factor at level \(n\) is
+\(r_0^n[v_{n/2}]_j\) in the Legendre basis. Unit-normalized positive
+pair overlaps guarantee nonnegativity, even though the recurrence
+contains subtraction. For the rest allow an arbitrary nonnegative
+measure on the original state domain intersected with \(E\ge N+2+b_c\),
+where \(b_c\) is \(1/2\), \(2\), or \(3\) for generic even, odd, or TT
+with gap three. Odd levels vanish in this symmetric frame. At each fixed
+primary the split uses disjoint levels. Coincident energy-spin labels
+from distinct families add as measures. Relaxation permits extra
+weights, without counting the same known coefficient twice. Increasing
+\(N\) by two shrinks the crossing cone since the newly tied terms can
+always be moved into the previous positive remainder. Any full statewise
+functional survives all levels. For an exact test one must clear the
+positive denominators in the partial sum on the allowed primary domain
+and separately prove positivity on the entire residual domain. Neither a
+finite grid nor dropping small terms implements that test.
+
+\section{The three-dimensional certificate}\label{sec:dual}
+
+Write \(N\) for the derivative order and \(T\) for the highest
+descendant level retained exactly in the ordinary partial sum. We use
+\(T=12\) at order nineteen. In this section \(X\) and \(J\) are spectral
+variables. Define 
+\begin{equation}
+z=(1+x+y)/2,\quad \bar z=(1+x-y)/2,\quad
+ \rho(z)=z/(1+\sqrt{1-z})^2,\quad r_0=3-2\sqrt2.
+\end{equation}
+ Write \(r^2=\rho(z)\rho(\bar z)\) and
+\(\eta=(\rho(z)+\rho(\bar z))/(2r)\). A rotation of the axis of the
+antipodal scalar pair rotates the magnetic-weight-zero state in spin \(j\),
+whose diagonal matrix element is \(P_j(\eta)\). Inserting a complete
+orthonormal set of cylinder states between reflected pairs therefore
+gives 
+\begin{equation}
+G_c=\sum w_{c,E,j}r^E P_j(\eta),\qquad w_{c,E,j}\ge0.
+\end{equation}
+ Every
+overlap is squared after the internal projection. Pair reversal fixes
+the parity of \(j\) at every level. Derivatives in a neighborhood of the
+Euclidean point are justified by absolute convergence at a slightly
+larger radius, or by the positive Fourier majorant in the Fourier
+expansion. Real formal y analytically continues imaginary Euclidean y.
+
+\subsection{Generating all angular
+derivatives}\label{generating-all-angular-derivatives}
+
+Put \(X=\sqrt2 E\), \(J=j(j+1)\) and define \(L(0)=0\),
+\(L'(x)=1/((1+x)\sqrt{1-x})\). Logarithmic differentiation gives
+\(\log(\rho((1+x)/2)/r_0)=\sqrt2 L(x)\). Write
+\(L_\pm=(L(x+y)\pm L(x-y))/2\). The normalized jet for one state,
+dropping the positive \(4^d r_0^E\), is 
+\begin{equation}
+[(1+x)^2-y^2]^{-d}e^{X L_+}
+ \sum_{h\ge0}\left(\prod_{i=1}^h\frac{J-i(i-1)}{2i^2}\right)
+ [\cosh(\sqrt2 L_-)-1]^h .
+\end{equation}
+ Indeed the Legendre equation expanded at one gives the indicated
+consecutive ratio for Taylor coefficients. At unit angle the first two
+Legendre derivatives are \(J/2\) and \(J(J-2)/8\). For \([x^m y^{2k}]\)
+only \(h\le k\) contributes and the monomials \(X^pJ^q\) satisfy
+\(p+2q\le m+2k\). This bound follows since \(L_+\) has zero constant
+term and the angular bracket starts at degree two. The external factor
+at \(y^{2k}\) equals \((d)_k(1+x)^{-2d-2k}/k!\). This proves polynomial
+dependence on \(d\) of degree at most \(N\).
+
+Order rows by \(k\) and then \(m\), with \(0\le k\le\lfloor N/2\rfloor\),
+\(0\le m\le N-2k\). In each JSON file let \(d(t)=(1-t)d+tD\),
+\(0\le t\le1\), and let the row \(v_{mk}(t)\) have constant term \(V\) and
+successive powers from transport. Apply each row to its Taylor
+coefficient in the crossing difference. The direct spectral polynomial
+\(p_c\) therefore uses the row 
+\begin{equation}
+v_{mk}(t)[I-(-1)^m C]e_c.
+\end{equation}
+ The factor
+12 used by the implementation clears the matrix denominators. Summed
+direct contributions must vanish. The identity contributes
+\(12p_{SS}(0,0)\) up to the same positive normalization. In particular
+the vacuum retains its external prefactor.
+
+\subsection{Tail and spin proof}\label{tail-and-spin-proof}
+
+Let \(e_c=T+2+b_c\) with \(b_c\) specified in the hierarchy above. In
+the residual domain \(E\ge e_c\) use \(E\ge j+a\), where \(a=1\) for odd
+or TT, \(1/2\) otherwise. Indeed a spin-\(\ell\) primary at level \(n\) has
+\(E=\Delta+n\), \(j\le\ell+n\). The stronger inequality follows from
+spinning unitarity, scalar absence in odd channels and the assumed gap
+in TT. For every primary starting at or above the edge, its entire
+family is tested this way.
+
+Fix spins of the allowed parity below 18 for \(T\) equal to twelve. Use
+\(X=\lambda b+v\), \(b=\max(e_c,j+a)\),
+\(\lambda=14142135/10^7<\sqrt2\), \(v=8u/(1-u)\) with \(u\in[0,1)\). For
+all remaining spins use base \(j_0=18\) or 19, \(b=j_0+a\) and
+
+\begin{equation}
+J=j_0(j_0+1)+s[(2j_0+1)v/\lambda+(v/\lambda)^2],\quad 0\le s\le1.
+\end{equation}
+
+Every physical spin above the base has \(0\le j-j_0\le v/\lambda\). This
+rectangle covers the whole tail, including intermediate values missed by
+an endpoint test. Multiplication by \((1-u)^N\) clears all energy
+denominators. A power \(v^h\) maps to a single Bernstein coefficient
+\(8^h/\binom Nh\) at index \(h\). In the spin and external variables convert
+powers \(s^h\) to Bernstein coefficients \(\binom{i}{h}/\binom{K}{h}\)
+at degree \(K\) and index \(i\). Here the degrees are \(K=\lfloor N/2\rfloor\)
+for spin and \(N+\deg v_{mk}\) (maximum row degree) for \(t\). All
+coefficients in these latter two bases are tested as univariate
+polynomials of \(u\). The binary subdivision of a Bernstein polygon by
+neighbor averages is exact by the binomial theorem. Strictly positive
+coefficients suffice on closed subintervals. This is a finite sufficient
+test. Failure need not imply a negative physical value.
+
+\subsection{Low primary intervals}\label{low-primary-intervals}
+
+For a primary spin \(l\) below the residual edge, test
+\(\Delta\in[a_l,e_c]\), with lower endpoints \(l+1\) for positive \(l\),
+three for TT scalars and \(1/2\) for other scalars. All such spins occur
+below the base. Form the polynomial after multiplying the partial sum 
+\begin{equation}
+\sum_{n=0,2,\ldots,T}\sum_j B_{n,j}(\Delta,l)
+ (17-12\sqrt2)^{n/2}p_c(\sqrt2(\Delta+n),j(j+1))
+\end{equation}
+ by the product of the Casimir differences for every allowed \((n,j)\)
+with \(0<n\le T\). At level zero the coefficient is one at spin \(l\). Each
+path in the cleared recurrence uses at most one linear denominator per
+visited level. Its numerator gains at most one degree per such visit.
+Thus for \(M\) total factors the cleared expression has degree at most
+\(M+N\). All factors are positive in the physical long domain. At the
+excluded scalar endpoint the checker tests the polynomial extension. The
+known powers of \(r_0\) only enter as exact quadratic numbers.
+
+The primary verifier evaluates at \(M+N+1\) consecutive integer
+dimensions starting at \(l+2\). These are interpolation nodes, not
+positivity samples. Newton interpolation with forward differences
+reconstructs the exact polynomial. Substituting
+\(\Delta=(a_l+e_c v)/(1+v)\) and clearing \((1+v)^{M+N}\) yields
+Bernstein data as above. Rational bracketing of the radical by the
+adjacent multiples of \(10^{-50}\) enclosing \(\sqrt2\) suffices since
+the dependences after field reduction are affine. The alternative
+verifier starts at \(l+3\), uses Lagrange interpolation and compares
+\(a+b\sqrt2\) by integer squares. It uses \(X=\lambda(b+v)\) in residual
+tests. Its Fourier basis expands a single coordinate through
+
+\begin{equation}
+(1+x)f'=\frac{X+\sqrt2 m}{2\sqrt{1-x}}f
+\end{equation}
+ before restoring the
+prefactor, pairs it with opposite \(m\), and interpolates the \(2k\)-th
+Fourier moment at \(j=0,\ldots,k\). That moment is a degree-at-most-k
+polynomial in \(J\) by the Legendre expansion above. Both implementations use
+the Casimir identity and data convention. Neither needs the floating LP
+or an SDP solver.
+
+These signs give a strictly positive vacuum and nonnegative partial
+families and residual states in every channel. The hypothesized scalar
+gap includes equality at three and would contradict crossing. The
+argument concerns a visible scalar primary. An invisible lower scalar
+only strengthens the upper bound on the full channel minimum.
+
+\clearpage
+\subsection{Joining the closed
+intervals}\label{joining-the-closed-intervals}
+
+The axial and mixed tests below exclude gaps 2.999999 and 2.99999
+respectively. The earlier collinear test through 0.91 is redundant. For
+\(T\) equal to ten the spin bases are 16 and 17 and the three residual edges
+are 12.5, 14 and 15. Every path retains the external prefactor of the
+vacuum.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Interval & Witness & Order and level \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.5 to 0.93 & axis93 & axial 19 \\
+0.93 to 0.95 & transportB0.95 & angular 21 \\
+0.95 to 1 & move1.0 & 9, 10 \\
+1 to 1.01 & path1.01 & 9, 10 \\
+1.01 to 1.02 & path1.02 & 9, 10 \\
+1.02 to 1.03 & move1.03 & 11, 10 \\
+1.03 to 1.05 & move1.05 & 13, 10 \\
+1.05 to 1.06 & slope13\_1.06\_1.05 & 13, 10 \\
+1.06 to 1.06038 & slope13\_1.06\_1.06038 & 13, 10 \\
+1.06038 to 1.085 & witness19\_1.085\_1.06038 & 19, 12 \\
+1.085 to 1.08775 & extend & 19, 12 \\
+\end{longtable}
+
+\subsection{Reinforcing the axis with the conformal
+subgroup}\label{reinforcing-the-axis-with-the-conformal-subgroup}
+
+On the real ordered line use \(z\in(0,1)\) and
+\(\rho=z/(1+\sqrt{1-z})^2\). Every unitary three-dimensional conformal
+family restricts to positive-energy representations of the conformal
+group preserving the line. Concretely at each dilation level split off
+the orthogonal complement of the image of the axial translation from the
+preceding level. It is annihilated by the axial special conformal
+generator by adjunction. Induction generates all surviving states,
+discarding null vectors. The resulting lowest weights \(h\) are no smaller
+than the original primary dimension. The reflected pairing gives squared
+real OPE coefficients in the reflected projectors. Thus each channel is
+a positive sum of the equal-external-dimension one-dimensional blocks
+
+\begin{equation}
+k_h(z)=z^h\,{}_2F_1(h,h;2h;z)=(4\rho)^h\sum_{k\ge0}\frac{(1/2)_k(h)_k}{k!(h+1/2)_k}\rho^{2k}.
+\end{equation}
+
+Indeed the axial descendant norms relative to the primary are
+\(k!(2h)_k\) from the \(SL(2)\) commutator, and the scalar three-point
+translation expansion contributes \((h)_k\) per side. The second
+equality follows by substitution into the hypergeometric equation with
+the same leading term. Use a separate constant for the identity.
+
+Set \(X=\sqrt{2}h\), \(z=(1+x)/2\), \(r=3-2\sqrt{2}\), and use the
+Taylor coefficients \(f_n(X)\) of \((1+x)^{-2d}(\rho/r)^h\). For channel
+\(c\) define 
+\begin{equation}
+p_c(X)=\sum_{n=0}^N f_n(X)\,v_n\big(I-(-1)^n C\big)e_c.
+\end{equation}
+ For
+\(h\ge b\) the test checks
+
+\begin{equation}
+\sum_{k=0}^K \frac{\binom{2k}{k}(h)_k}{4^k(h+1/2)_k}\,r^{2k}p_c(\sqrt2(h+2k))>0,\qquad
+p_c(\sqrt2(h+2K+2))>0.
+\end{equation}
+ The second inequality ensures positivity of
+every omitted term separately. The channel threshold \(b\) is 2 for one
+antisymmetric label, the hypothesized scalar gap \(g\le3\) for TT and
+\(1/2\) otherwise. The identity is checked at h=0 separately. No spin
+cutoff or assumed primary bound on individual descendants enters. The
+inequalities give strictly positive total action in contradiction with
+crossing. Neither low-dimensional hidden states nor vanishing OPE
+coefficients invalidate this upper bound.
+
+The checker multiplies through by the positive denominator
+\(4^K 2^K(h+1/2)_K\). All nonrational operations reduce to arithmetic
+with \(a+b\sqrt2\), since \(r^2=17-12\sqrt2\). The variable is shifted
+by \(b\), then compactified by \(h-b=8u/(1-u)\), and the positive power
+denominator is cleared. Bernstein bisection uses exact integer
+comparisons to zero. The sign checks use only the stored integer
+coefficients. For the rational-gap verifier the common positive factor
+clearing the shift is \((2\,\mathrm{den}(b))^N\), and the product
+additionally clears \((2\,\mathrm{den}(b))^K4^K\). Here \(\mathrm{den}\)
+is the reduced denominator. The functional acts on \(z^{-2d}G(z)\) at
+\(z=(1+x)/2\). For each channel the identity-free test uses \(b=g\) in
+TT and the thresholds above in all other channels. Strict positivity on
+the nonidentity rays and a positive identity action contradict the
+derivative crossing equations.
+
+The interval extension to lower external dimension survives this
+reinforcement. For \(\delta=d_*-d\ge0\), multiply all reduced amplitudes
+by \((1-z)^{-2\delta}=\exp(2\delta k_1(z))\). This restores the larger-d
+crossing equation by a symmetric prefactor. Products \(k_h k_j\)
+decompose positively into lowest-weight blocks with weights \(h+j+n\) by
+tensoring the two unitary axial modules and projecting the pair vectors
+onto orthogonal lowest-weight chains. The three-point descendant ratios
+are determined solely by external dimension differences, both zero in
+each factor, so they agree with the block ratios for the tensor product.
+Equivalently restrict the two equal-external three-point kernels to
+simultaneous conformal transformations, take their product and use the
+reflected norm. The exponential'\(s\) nonconstant terms increase the
+identity weight by at least one. All sums converge on compact
+ordered-line subintervals by positivity and analyticity. Every assigned
+threshold survives. This argument does not assume that the raised
+solution is a local three-dimensional CFT.
+
+\subsection{Mixed angular certificate}\label{mixed-angular-certificate}
+
+We use the coordinates and positive radial expansion of Section
+\ref{sec:dual}. For this earlier part of the interval only the first
+derivative in the angular variable is needed.
+
+\subsection{Domains}\label{domains}
+
+Pair exchange reverses the axis and fixes rotation parity, including for
+descendants. For a primary of spin \(l\), any non-null descendant of level \(n\)
+has \(j\le l+n\) and \(E=\Delta+n\). For positive \(l\) this gives
+\(E\ge j+1\). A scalar instead gives \(E\ge j+1/2\), or \(E\ge j+g\)
+under the target gap g. An odd pair cannot couple to a scalar primary.
+Conserved currents and stress have null descendants removed, which
+cannot introduce negative weights. We use a relaxation of these
+shortening conditions. Thus after removing the identity the tests are
+
+\begin{itemize}
+\tightlist
+\item
+  Odd channels, odd \(j\ge1\), \(E\ge j+1\).
+\item
+  TT, even \(j\), \(E\ge g=2.99999\) for spin zero and \(E\ge j+1\) for
+  \(j\ge2\).
+\item
+  Other even channels, even \(j\), \(E\ge j+1/2\).
+\end{itemize}
+
+The TT assumption concerns scalar primaries. A spin-zero descendant of
+an allowed spinning family costs at least three. This is why deriving a
+contradiction excludes the scalar gap even if there are many spinning
+families.
+
+\subsection{Jet derivation}\label{jet-derivation}
+
+Write \(X=\sqrt2 E,\ J=j(j+1)\), and \(c(x)=1/((1+x)\sqrt{1-x})\). After
+removing positive constants the direct contribution is
+
+\begin{equation}
+[(1+x)^2-y^2]^{-d}(r/r_0)^E P_j(\eta)=f(x)+y^2 h(x)+O(y^4).
+\end{equation}
+ Since
+\((\log \rho((1+x)/2))'=\sqrt2 c(x)\),
+
+\begin{equation}
+(1+x)f'=(X/\sqrt{1-x}-2d)f,\quad f(0)=1.
+\end{equation}
+ The even average of the two
+logarithms gives the radial correction \(X c'/2\). Their half difference
+gives \(\eta=1+c^2 y^2+O(y^4)\). Rodrigues' formula yields
+\(P_j^{(n)}(1)=(j+n)!/(2^n n!(j-n)!)\) when \(n\le j\), and zero above
+\(j\). In particular 
+\begin{equation}
+h=f[d/(1+x)^2+Xc'/2+Jc^2/2].
+\end{equation}
+ This uses the first
+nontrivial angular derivative of the full two-variable equation. It does
+not exhaust all independent higher angular derivatives. Every state
+contributes a polynomial affine in \(J\). With N=21 take the coefficients of
+f from order 0 to \(N\) followed by those of \(h\) from order 0 to N-2. The
+stored rows multiply Taylor coefficients, including factorial
+denominators. Each row of longitudinal index \(k\) contributes through
+\(v_k(I-(-1)^k C)\), since crossing reverses both \(x\) and y. In the
+flattened list the parity agrees because \(N\) is odd.
+
+\subsection{Reduction of the infinite spin
+tail}\label{reduction-of-the-infinite-spin-tail}
+
+Set \(\lambda=14142135/10^7<\sqrt2\). Test fixed \(j\) from 0 through 5 of
+the allowed parity at \(X\ge\lambda E_{\min}(j)\). Also test the
+continuous upper surrogate 
+\begin{equation}
+j'=X/\lambda-a,\quad X\ge\lambda(j_0+a),
+\end{equation}
+
+where \(j_0=6\) or 7 according to parity and \(a=1\) for TT or odd,
+\(1/2\) otherwise. At each physical point above that spin cutoff the
+smallest allowed spin and this surrogate bracket the true spin. Affinity
+in \(J\) gives positivity by interpolation. No partial-wave cutoff remains.
+Positive identity action then contradicts crossing under the assumed
+gap.
+
+\subsection{Verification over external
+dimension}\label{verification-over-external-dimension}
+
+The JSON object transportB0.95.json specifies \(d=0.95-0.02t\),
+\(0\le t\le1\), with rows \(V(t)=V+\sum_{l=1}^4 t^l V_l\) using the
+integer arrays in transport. The pitch of the path is part of the
+certificate. Directly applying the axial multiplier to angular states
+could violate pair parity. Instead expand the external prefactor
+relative to its value at \(d_0=0.95\). With \(\delta=-0.02\) the exact
+multiplier through order two in y is
+
+\begin{equation}
+(1+x)^{-2\delta t}\left[1+\delta t\,y^2/(1+x)^2\right].
+\end{equation}
+ Convolve
+this into each functional row after the crossing matrices have acted.
+The resulting coefficients have t-degree at most 25. The identity is
+checked separately. On each ray use \(X=b+8u/(1-u)\) starting at the
+rational lower edge \(b\). Multiplication by \((1-u)^{21}\) yields a
+polynomial of bidegree at most (21,25). If the power coefficients in
+\((X-b)/8\) are \(p_j\), the u-Bernstein coefficients are
+\(p_j/\binom{21}j\). In \(t\) use
+
+\begin{equation}
+t^l=\sum_{i=l}^{25}\frac{\binom{i}{l}}{\binom{25}{l}}B_i^{25}(t).
+\end{equation}
+
+The verifier strong.py checks all t-Bernstein coefficient polynomials in
+\(u\) by midpoint subdivision until all entries are strictly positive.
+Multiplication by positive common denominators and division-free
+averaging leave only integer signs. All 36 rays and the identity pass.
+Equivalently the positive Bernstein basis on the closed square gives a
+weighted sum of squares by splitting each monomial'\(s\) exponents into even
+and odd parts.
+
+\section{The last interval and the signed scalar contribution}\label{sec:path}
+
+The order-19 extension retains a ceiling of twelve descendant levels. We
+use angular derivatives through degree nine from the start, retain the
+active inequalities, and optimize over a signed last level. No measured
+central charge or neutral gap enters.
+
+\subsection{Search}\label{search}
+
+For the initial trial we use the Bernstein control generator with finer
+subdivision at low spins, 110 jets per channel, and the spin
+compactification from the preceding section. We minimize a whitened
+Euclidean norm subject to a unit lower bound on normalized rows. A
+primal-dual iteration proposes coefficients. The separation step scans
+all stored controls and adds violated local minima. This is a sufficient
+Bernstein test, not an oracle for the minimum of the physical
+polynomial. Exact arithmetic checks the entire domain after rounding.
+For \(j=2n+s\) of fixed parity and \(E=j+a+t'\) with \(t'\ge0\), the
+high-spin rectangle contains the whole image since
+\(v=\sqrt2 E-\lambda(j_0+a)\ge\lambda(j-j_0)\). Low-spin rays cover
+every remaining \(n\).
+
+At 1.0875 the first attempt pruned rows after iteration eleven, reducing
+the active list from 3663 to 586. The minimum normalized action went
+from about \(-0.63\) to \(-63571\). Retaining rows gave 3666 at the next
+step and a minimum about 0.358. The tests at 1.090 and 1.105 failed to
+find a direction. We transported the coefficient arrays from
+\(d=1.0875\) at \(t=0\) to \(d=1.085\) at \(t=1\) by fitting four
+successive corrections to relative actions. These steps use binary64.
+The signed refinement uses rational arithmetic.
+
+\subsection{Eliminating the multiplier in nine-channel
+crossing}\label{eliminating-the-multiplier-in-nine-channel-crossing}
+
+For SS scalar primaries \(1/2<D\le1\), keep only the prefix through
+level ten. At step six allow every nonnegative vector satisfying
+
+\begin{equation}
+\sum_{j=0,2,\ldots,12} A_j b_{6j}=6S_5,\qquad
+A_j=12(2D+9)+j(j+1),\qquad S_5=\sum_{h=0}^5(D+2h)b_h.
+\end{equation}
+ This is the
+first identity in Eq. \eqref{eq:mom}. The next omitted level has energy
+at least 14.5 and falls under the residual proof. Denote the prefix
+action by F and put \(q=17-12\sqrt2\). The exact condition against this
+simplex is existence of \(v\) satisfying
+
+\begin{equation}
+F+6S_5 v\ge0,\quad A_jv\le q^6 p(D+12,j).
+\end{equation}
+ Taking the minimum of
+the seven ratios eliminates \(v\) and gives the affine rows
+
+\begin{equation}
+F+6S_5 q^6 p(D+12,j)/A_j\ge0.
+\end{equation}
+ The functional has strictly negative
+raw action at \(D=0.501\), level twelve and spin four at the upper
+external endpoint. Other low-primary regions retain the ordinary
+depth-twelve check.
+
+In joint6.py vary the SS longitudinal derivative coefficient by
+\(110\cdot10^{29}z\) and the constant coefficient by
+\(13\cdot217\cdot10^{27}z\) in the initial rows, \(-1\le z\le1\). The
+projected SS variation vanishes on the vacuum at \(t=1\) since the even
+and odd cleared coefficients are 11 and 13. Maximize the common lower
+bound on the eliminated rows at \(D=0.50001,0.55,0.75,1\) at \(t=1\).
+This restricted LP optimizes one functional direction and four
+multipliers. The lower envelope of 28 lines attains its maximum at an
+intersection or an endpoint. After reduction of the radical, the search
+replaces it by its lower 100-place rational approximation. Exact
+rational comparisons select \(z=-1\). The sampled objective ratio to the
+initial direction is about 1.00000259. The endpoint gain cannot be
+attributed to this small adjustment alone. The scalar benchmark later
+optimizes all coefficients simultaneously.
+
+The exact band checker replaces the final weight vector by a single
+weight \(6S_5/A_j\) at spin \(j\), for each branch. Its denominator divides
+the full product used earlier, and the energy in \(S_5\) adds at most
+one numerator degree for the additional divisor. The same degree bound
+therefore applies. The second checker forms the budget by contracting
+the true last level against the divisor, checks the equality and uses
+shifted-node interpolation and quadratic signs. Both check strict
+negativity at the specified raw test. Both full verifiers additionally
+test the true grouped sum on this band as redundancy. The proof for the
+enlarged cone uses the signed branch alone there. No term is counted
+twice.
+
+\subsection{Exact extension by
+reparametrization}\label{exact-extension-by-reparametrization}
+
+For the extended witness put \(t=(11u-1)/10\) in the path of
+joint1.0875.json and multiply the entire functional by \(10^4\). The
+coefficient of \(u^h\) becomes
+
+\begin{equation}
+\sum_{i=h}^4 \binom ih (-1)^{i-h}11^h10^{4-i}V_i.
+\end{equation}
+ This maps
+\(0\le u\le1\) to \(1.08775\ge d\ge1.085\). The segment at negative \(t\)
+needs its own proof. We repeat all sign checks on the new interval,
+including the seven signed branches. No monotonicity argument or
+extrapolation of numerical samples is used.
+
+\section{A fixed-order obstruction from complete
+blocks}\label{sec:primal}
+
+A gap exclusion requires a separating functional. A positive solution of
+the same finite equations rules out such a separator. We use
+\(b_\Lambda\) as defined in Theorem B. The solutions below fix only the
+identity and do not constrain higher derivatives.
+
+\textbf{Monotonicity.} Projecting to fewer derivatives preserves
+feasibility. Thus \(b_\Lambda\) is nondecreasing and bounded above by
+\(3/2\) by generalized free theory. The limit exists. Equating it with
+an all-order crossing threshold requires control of escaping spectral
+mass, as discussed in Section \ref{sec:limit}.
+
+The independent derivative space for \(\Lambda=2L+1\) has \(n=9(L+1)(L+2)/2\)
+rows by the two ranks four and five of the crossing projections. Any
+finite positive solution reduces to at most \(n\) columns. A linear
+dependence among more columns can be oriented so at least one
+coefficient is positive. Subtract the largest positive multiple from the
+weights preserving nonnegativity, then discard a zero weight and
+iterate. This does not establish closedness of the cone of infinite
+sums. We explicitly construct square supports.
+
+\subsection{Certificate}\label{certificate}
+
+Let \(B\) be the \(n\) by \(n\) matrix of the true crossing columns including
+rational reference weights. Each column incorporates a positive radial
+normalization into its weight. Let \(b\) be the vacuum column with
+coefficient twelve. With \(P\) the supplied integer matrix divided by
+\(10^{70}\), verify
+
+\begin{equation}\label{eq:contract}
+e=\|I-PB\|_\infty,\qquad z=\|P(B\mathbf1+b)\|_\infty,\qquad e+z<1.
+\end{equation}
+
+The map \(u\mapsto (I-PB)u-P(B\mathbf1+b)\) contracts the closed unit
+cube strictly into its interior. Its fixed point has \(\|u\|_\infty<1\),
+and \(P\) is invertible. Therefore \(B(\mathbf1+u)+b=0\) with strictly
+positive weights. The alternate verification checks the combined
+inequality in each row instead, which likewise gives strict contraction
+and interior mapping. Strict feasibility continues for small changes of
+\(d\) because the finite invertible system depends continuously on \(d\). Hence
+the upper bound is strict for witnesses above 0.95. The same reasoning
+permits a small increase of the dimensions of TT scalars sitting at
+three.
+
+The complete-block estimate is used with \(K=28\), \(s=29\) and
+derivative degree \(\Lambda\). Specifically put \(D=\Delta\),
+\(E_i=D+2i\), \(S_K=\sum_{i=0}^K E_i\sum_j B_{2i,j}\). For a raw jet
+matrix \(M\) in the monomials \((\sqrt2 E)^a J^h\) take
+\(C=\max_i\sum_{a,h}|M_{i,ah}|2^a\). Since \(a+2h\le\Lambda\),
+\(J\le E(E+1)\) and the projection entries are bounded by 100, a column
+with reference weight \(w\) has entrywise truncation error at most 
+\begin{equation}
+\delta=\frac{300CwS_K\hat q^s(1+E_s)^\Lambda}{2s(s-1)(1-\theta)},\qquad
+\theta=\hat q\left(\frac{s+2}{s+1}+\frac{3D}{2s(s+1)}\right)
+\left(1+\frac2{1+E_s}\right)^\Lambda.
+\end{equation}
+ Indeed the zeroth Casimir moment gives
+\(\sum_j B_{2i,j}\le3S_{i-1}/(2i(i-1))\) from step two on. Iteration of
+the corresponding bound on \(S_i\) gives a majorant with decreasing
+consecutive ratios bounded by \(\theta\) starting at \(s\). Use
+\(\hat q=0.029438\) with \(\theta<1\) or independently \(0.03\) with
+\(\theta<1/2\) and a geometric multiplier two. Both dominate the true
+squared radial parameter. Multiplication by the absolute row sum of \(P\)
+converts the sum of these errors to a bound on the row error in either
+test. The vacuum has no descendant remainder.
+
+The two implementations use python-flint 0.9.0 for rational and integer
+arithmetic. The first builds logarithmic-radial moments and uses a
+170-decimal lower radical approximation. The second uses Fourier
+coefficients, independent spin recursion and a 175-decimal radical
+approximation. For each truncated matrix entry scaled by \(10^{60}\) the
+error from replacing the radical is checked below one, and flooring
+costs another unit. Thus each row allowance includes \(2n\) units times
+its preconditioning row sum for the matrix and \(2(n+1)\) for the
+residual after the appropriate rescaling. Discovery uses a 256-bit ball
+inverse to propose \(P\). Verification uses only exact integer and rational
+operations. The precision of the approximate inverse never establishes
+the proof.
+
+\subsection{Numerical sizes and exact
+implications}\label{numerical-sizes-and-exact-implications}
+
+The table gives outward bounds from the first implementation.
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+Witness & \(d\) & Derivatives & Primary atoms & e below & \(z\) below \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P11 & 1.105 & 11 & 189 & \(9\times10^{-12}\) & 0.386 \\
+P11a & 1.070 & 11 & 189 & \(6\times10^{-12}\) & 0.00131 \\
+P13 & 1.105 & 13 & 252 & \(1.77\times10^{-7}\) & 0.00348 \\
+P13a & 1.095 & 13 & 252 & \(1.24\times10^{-6}\) & 0.01675 \\
+\end{longtable}
+
+For P13, Eq. \eqref{eq:contract} yields
+\(\|u\|_\infty\le z/(1-e)<0.003481\). The rational inequalities behind
+this estimate are checked before conversion to decimal diagnostics. The
+two corresponding brackets for the derivative thresholds are
+
+\begin{equation}
+1.030\le b_{11}<1.070,\qquad 1.06038\le b_{13}<1.095.
+\end{equation}
+ There is a
+separate witness precisely at 1.105 because a bound on the infimum does
+not establish feasibility at a higher point without monotonicity in
+\(d\). The TT scalar supports of P13 and P13a are respectively
+\((3,6.55,8.55,11.05,200)\) and \((3,6.05,7.55)\). This sensitivity
+demonstrates that these square supports are not physical spectrum
+predictions.
+
+No linear combination of these derivatives excluding the closed gap can
+exist at the witness points. In particular at 1.105 the order-thirteen
+obstruction persists for any choice of regular local coordinates for
+derivatives of total order at most thirteen. An analytic change of
+variables and a common nonzero analytic prefactor preserve vanishing of
+the finite jet. Every correct signed-tail relaxation that includes
+genuine conformal blocks inherits the obstruction. A solver imposing
+extra equations, including fixed Ward data, need not inherit it.
+
+\section{A uniform obstruction at finite derivative
+order}\label{sec:gff}
+
+\paragraph{Scope of Theorem~\ref{th:C}.} Fix a finite nonnegative derivative
+order \(\Lambda\) and a nonempty compact set \(I\subset(1/2,\infty)\).
+There exists \(\epsilon_{\Lambda,I}>0\) such that, for each \(d\in I\),
+all symmetric-point crossing coefficients of total order at most
+\(\Lambda\) admit a positive finite sum of genuine blocks with TT scalar
+gap at least \(2d+\epsilon_{\Lambda,I}\). The identity has its
+prescribed normalization. We impose spin parity, unitarity and the
+stated nine-channel crossing system, with neither compulsory current
+coefficients nor extra spectral restrictions. In particular the infimum
+\(b_\Lambda\) over \(d\ge0.95\) compatible with TT scalar gap three
+satisfies \(b_\Lambda<3/2\), by applying the theorem on \([1,3/2]\) and
+taking \(d\) sufficiently close to \(3/2\) from below. No lower estimate on
+the margin uniform in \(\Lambda\) is implied.
+
+\subsection{Crossing rows and a strictly coupled
+spectrum}\label{crossing-rows-and-a-strictly-coupled-spectrum}
+
+The crossing involution \(C=K_6\otimes K_2\) has trace one since both
+factors have trace one. Its two eigenspaces have dimensions five and
+four. At total degree \(s\) the coefficients of \(x^{s-2h}y^{2h}\) have the
+same parity of longitudinal exponent. Choose one fixed row basis of
+\(1-(-1)^s C\) at each such coefficient. The dimension of this
+presentation is
+
+\begin{equation}
+n=\sum_{s=0}^{\Lambda}(\lfloor s/2\rfloor+1)(4+\mathbf 1_{s\ {\rm odd}}).
+\end{equation}
+
+For \(\Lambda=2L+1\) this equals \(9(L+1)(L+2)/2\). Independence on the
+actual block columns requires a further argument.
+
+Take the Wick theory of twelve real generalized free scalars in the
+external representation at \(d>1/2\). Its reflected four-point expansion
+has the identity and two-particle primaries of dimensions
+\(\Delta=2d+\ell+2m\) for \(m=0,1,\ldots\) in every parity-compatible
+channel. All these columns have strictly positive weights. Indeed the
+one-particle scalar is long, so its translation module has no polynomial
+relations. At fixed degree, the two-particle space consists of
+polynomials in independent translations \(p_1,p_2\) with exchange
+symmetry including the internal indices. Taking the quotient by total
+translations sets \(p_2=-p_1\). This operation commutes with projection
+onto exchange invariants by averaging. The quotient identifies with
+primaries by orthogonality, since special conformal generators are
+adjoint to translations. Degree \(\ell+2m\) includes the harmonic of
+degree \(\ell\) times the m-th power of the squared relative momentum.
+Exchanging the two insertions contributes \((-1)^\ell\), exactly
+compensated by the prescribed internal parity. The normal-ordered
+translated pair projects at this degree to a nonzero multiple of
+\((x\cdot p_1)^{\ell+2m}\) times the projected internal tensor. Varying
+\(x\) spans the symmetric power by polarization. Thus no such harmonic
+decouples. All these primaries are strictly above shortening. Wick
+contractions give analytic correlators around the symmetric point, with
+absolutely convergent differentiated block sums by the positive radial
+expansion at a slightly larger radius.
+
+For a covector on the selected rows write its raw-state polynomial in
+channel \(c\) as \(p_c(E,J)\) with \(J=j(j+1)\). A nonzero covector gives at
+least one nonzero polynomial. In fact the top weighted term of the jet
+\([x^a y^{2h}]\) before internal projection is
+
+\begin{equation}
+\frac{(\sqrt2 E)^a J^h}{a!\,2^h(h!)^2}.
+\end{equation}
+ This follows from
+\(L_+=x+O(2)\), \(L_-=y+O(2)\) and the unit constant of the external
+prefactor. Different top-degree jets therefore cannot cancel across
+every channel because each row basis is independent. This argument
+applies at every \(d\).
+
+\subsection{First proof by large spin and finite basis
+completion}\label{first-proof-by-large-spin-and-finite-basis-completion}
+
+\begin{proof}[First proof of Theorem~\ref{th:C}]
+Write \(q=(3-2\sqrt2)^2\), and let \(b_{kj}\) be the nonnegative
+coefficients at level \(2k\) with \(b_{0\ell}=1\). Put
+\(b_k=\sum_j b_{kj}\) and \(S_k=\sum_{h=0}^k(\Delta+2h)b_h\). Summing
+the radial Casimir equation at unit angle gives
+
+\begin{equation}
+\sum_j D_{kj}b_{kj}=6 S_{k-1},\qquad D_{kj}=2k(2\Delta+2k-3)+j(j+1)-\ell(\ell+1).
+\end{equation}
+
+For \(\ell\le\Delta/2\), \(\Delta\ge6\) and \(k\ge1\), the spin shift
+bound \(|j-\ell|\le2k\) implies
+
+\begin{equation}
+D_{kj}\ge 4k(\Delta-\ell)+4k(k-2)\ge k(\Delta+2k).
+\end{equation}
+ Hence
+\(S_k\le(1+6/k)S_{k-1}\), and \(b_k\le (6/k)\binom{k+5}{6}\)
+independently of the primary in this region.
+
+Suppose a nonzero covector annihilates the Wick support. In a channel
+with nonzero polynomial let \(s\) be its highest weighted degree, and \(H\) its
+top homogeneous part with weights one and two. Choose \(0<\alpha<1/2\)
+such that \(H(1,\alpha^2)\ne0\). Take spins of the required parity
+tending to infinity and choose \(m\) by rounding so that
+\(\ell/\Delta\to\alpha\). After stripping the leading radial factor and
+dividing by \(\Delta^s\) the block action differs from
+
+\begin{equation}
+H(1,\alpha^2)\sum_{k\ge0}q^k b_k
+\end{equation}
+ by a term tending to zero. Indeed
+for fixed \(k\) the polynomial limit holds uniformly over \(|j-\ell|\le2k\),
+and the error is dominated by a constant times \(q^k(1+2k)^s(1+k)^5\).
+The displayed mass is at least one. This contradicts annihilation,
+proving full rank even after deleting any finite set of columns.
+
+At \(d_0\in I\) select a basis among the strictly coupled columns.
+Truncate the remaining absolutely convergent sum and absorb its error by
+the inverse basis matrix. Sufficiently late truncation preserves all
+basis weights strictly positive. Now increase every retained TT scalar
+at \(2d_0\) by the same small \(\delta\in(0,1)\), leaving the next
+possible TT scalar at or above \(2d_0+2\). Allow the external dimension
+to vary while keeping all these exchanged dimensions fixed. The finitely
+many columns vary continuously by radial convergence and regularity of
+the long blocks. The basis remains invertible and solving for its
+weights preserves positivity in a neighborhood of \((d_0,0)\). Fix a
+sufficiently small positive \(\delta\) and restrict to
+\(2|d-d_0|<\delta/2\) within that neighborhood. The gap is at least
+\(2d+\delta/2\). A finite subcover of I yields the claimed uniform
+margin.
+\end{proof}
+
+\subsection{Second proof by fixed spin and weak
+separation}\label{second-proof-by-fixed-spin-and-weak-separation}
+
+\begin{proof}[Second proof of Theorem~\ref{th:C}]
+We work directly with the deformed Wick towers. To prove spanning, take
+\(\Delta\to\infty\) at each fixed allowed spin. Write
+\(A=2\eta^2-1\) and
+\(\mathcal L=-\partial_\eta[(1-\eta^2)\partial_\eta]\). The
+coefficientwise limit of the block with its leading radial power
+stripped is 
+\begin{equation}
+U(q,\eta)=[(1-q)(1-2Aq+q^2)]^{-1/2}P_\ell(\eta).
+\end{equation}
+ Indeed
+at each positive step \(k\) the divisor divided by \(\Delta\) tends to
+\(4k\). Induction gives polynomial limits of each angular coefficient.
+Dividing the radial Casimir equation by \(\Delta\) gives
+
+\begin{equation}
+\partial_q U=\left(\frac{A-q}{1-2Aq+q^2}+\frac1{2(1-q)}\right)U,\qquad U(0,\eta)=P_\ell(\eta),
+\end{equation}
+
+which proves the formula. The preceding polynomial bound on \(b_k\)
+justifies taking any fixed number of angular derivatives at one since
+\(j\le\ell+2k\).
+
+Write \(p_c(E,J)=E^a Q(J)+\cdots\) in descending powers of \(E\) with
+\(Q\ne0\). At fixed \(\ell\), divide the normalized action by
+\(\Delta^a\). Dominated convergence now gives
+\([Q(\mathcal L)U]_{\eta=1}\). This is a nonzero polynomial in
+\(\ell(\ell+1)\). For \(h=\deg Q\), the coefficient of degree \(h\) equals
+the leading coefficient of Q times \((1-q)^{-3/2}\). Indeed at
+\(\eta=1\) the operator \(\mathcal L^h\) uses derivatives through \(h\)
+only, by its action on Taylor series at one. In the product rule only
+the term differentiating \(P_\ell\) \(h\) times can produce degree \(h\), by the
+Legendre derivative formula. Thus the limit cannot vanish at every
+allowed spin. This independently gives spanning.
+
+If the theorem failed, for each \(i\) choose \(d_i\in I\) with no finite
+positive solution at gap \(2d_i+1/i\). Pass to \(d_i\to d_0\in I\). At
+each \(i\) consider only the Wick columns at \(d_i\), shifting the lowest TT
+scalar up by \(1/i\). The negative identity vector lies outside their
+finite conical hull. A unit covector exists that is nonnegative on these
+columns and nonnegative on the identity. For this weak separation it
+suffices that a point outside a convex cone cannot belong to the
+interior of its closure, as a surrounding simplex can be approximated
+from the cone. A boundary point has a supporting hyperplane, and a
+lower-dimensional cone admits a normal with the required sign. No
+closed-cone assumption is necessary. Extract a convergent subsequence of
+unit covectors in the fixed finite row space. By continuity at each
+fixed label its unit limit is nonnegative on the undeformed Wick columns
+at \(d_0\) and on the identity. Contracting with the convergent Wick
+solution forces it to vanish on every strictly coupled column. This
+contradicts fixed-spin spanning. The argument involves no uniform limit
+in the derivative order and gives no infinite-order solution above the
+Wick gap.
+\end{proof}
+
+\section{A Casimir budget for signed descendant tails}\label{sec:tail}
+
+Consider identical external dimensions in a unitary three-dimensional
+scalar four-point function. The following test applies to individual
+channels, independently of monopole symmetry. The input is the standard
+radial Casimir equation, as in Hogervorst and Rychkov
+\cite{hr} and the
+derivation above. Write 
+\begin{equation}
+g=r^\Delta\sum_{k\ge0}r^{2k}\sum_{j\in I_k}b_{kj}P_j(\eta),\quad
+E_k=\Delta+2k,\quad J_j=j(j+1),
+\end{equation}
+ where \(I_k\) includes all nonnegative \(j\equiv\ell\pmod 2\) with
+\(|j-\ell|\le2k\). Normalize \(b_{0\ell}=1\). Reflection positivity
+gives \(b_{kj}\ge0\). This is the symmetric antipodal expansion in which
+odd levels decouple for equal dimensions. Define 
+\begin{equation}
+D_{kj}=2k(2\Delta+2k-3)+J_j-J_\ell,\quad
+b_k=\sum_j b_{kj},\quad M_k=\sum_j J_j b_{kj},\quad
+S_k=\sum_{h=0}^k E_h b_h.
+\end{equation}
+ All divisors at positive even levels are positive on the long scalar
+and unitary spinning domains by the argument in Section
+\ref{three-dimensional-partial-multiplets}. The same argument accounts
+for null states.
+
+\subsection{Two positive budgets}\label{two-positive-budgets}
+
+For \(k\ge1\) the following identities hold. 
+\begin{equation}\label{eq:mom}
+\begin{aligned}
+\sum_j D_{kj} b_{kj}&=6 S_{k-1},\\
+\sum_j J_j D_{kj} b_{kj}&=
+\sum_{h<k}\big[32(k-h)^2 E_h b_h+(16(k-h)+6E_h)M_h\big].
+\end{aligned}
+\end{equation}
+ To see this use \(u=r^2\), \(A=2\eta^2-1\), \(H=1-2Au+u^2\),
+\(R=r\partial_r\). The inhomogeneous side of the radial Casimir
+equation, opposite the diagonal differences \(D\), is 
+\begin{equation}
+4u\left[\frac{(A-u)R-2\eta(1-\eta^2)\partial_\eta}{H}
++\frac{R}{2(1-u)}\right]g .
+\end{equation}
+ At one this reduces to \(6u Rg/(1-u)\). For the second identity
+differentiate at one and multiply by two. The derivative of \((A-u)/H\)
+is \(4(1+u)/(1-u)^3\) there, whose coefficients are \(4(i+1)^2\) at
+order \(i\). The angular differential term contributes
+\(4\partial_\eta g/(1-u)^2\) inside the bracket after differentiation.
+Use \(2P'_j(1)=J_j\) and extract powers. These are formal coefficient
+identities and require no interchange at the convergence boundary.
+
+\subsection{Optimal continuation under the first Casimir
+constraint}\label{optimal-continuation-under-the-first-casimir-constraint}
+
+\begin{lemma}[One-moment continuation]
+Let \(q=(3-2\sqrt2)^2\) and write the normalized functional action as
+\(\sum_{k,j} q^k p_{kj} b_{kj}\) after removing the common
+\(r_0^\Delta\). Fix any exact prefix through level \(2m\). Choose
+\(K\ge m\) and suppose the tail strictly beyond \(2K\) contributes
+nonnegatively. Define 
+\begin{equation}
+V_{K+1}=0,\qquad V_k=\min_{j\in I_k}
+\left[V_{k+1}+\frac{6}{D_{kj}}(q^k p_{kj}+E_k V_{k+1})\right].
+\end{equation}
+ The normalized contribution after the prefix is at least
+\(S_m V_{m+1}\). Hence it suffices to cover a possible loss of
+\(S_m\max(0,-V_{m+1})\). The bound through \(K\) is optimal among
+nonnegative sequences satisfying only the first budget with the
+indicated support, conditional on the prefix and ignoring subsequent
+levels.
+\end{lemma}
+
+\begin{proof} At step \(k\) define \(w_j=D_{kj} b_{kj}/(6S_{k-1})\). These
+weights lie on a simplex. The normalized one-step action plus
+\(V_{k+1} S_k\), divided by \(S_{k-1}\), is the average of the bracket.
+Minimization puts all weight on a minimizing spin. This determines the
+updated positive \(S_k\). Backward induction gives the bound, and
+choosing a minimizing spin at each step attains it in the relaxed finite
+problem. A true block is more constrained. Only levels strictly after \(m\)
+enter, with each included once. Increasing \(m\) fixes more of the same
+feasible chain, so cannot lower this minimum. The depth can depend on the spin, internal representation and primary dimension because each family has its own remainder.
+\end{proof}
+
+One can also retain the second budget just at the first omitted level.
+Its value divided by \(6S_m\) fixes the mean of \(J_j\) under \(w\). Replace
+the minimum at \(m+1\) by the lower convex envelope of the bracket as a
+function of \(J_j\) evaluated at this mean. The simplex slice has at
+most two nonzero entries at a vertex, by linear dependence of any three
+columns \((1,J_j)\). Thus testing singleton values at the mean and
+chords straddling it is exact for this strengthened relaxation. This
+bound also improves monotonically as the prefix grows since each
+extension uses actual coefficients at the previously constrained step.
+
+For continuous parameter ranges, any auxiliary functions \(v_k\) with
+terminal value zero and 
+\begin{equation}
+D_{kj}(v_k-v_{k+1})\le 6(q^k p_{kj}+E_k v_{k+1})
+\end{equation}
+ for every spin suffice in place of the minima. This gives linear
+conditions in unknown functional and auxiliary coefficients at fixed
+parameters. On compact cells polynomial minorants lead to Bernstein
+checks after clearing positive denominators. A supporting affine
+minorant in \(J\) at the first omitted step implements the second budget
+without selecting a branch. Individual spins can contribute with either sign.
+
+\subsection{A geometric remainder and a uniform
+rate}\label{a-geometric-remainder-and-a-uniform-rate}
+
+The nonnegative terminal assumption can be removed. Assume
+\(|p_{kj}|\le C(1+E_k)^L\), which follows by \(j\le E_k\) for weighted
+degree L in energy and \(J\) with \(J\) of weight two, uniformly for bounded
+coefficients. For every \(k\ge2\), 
+\begin{equation}
+b_k\le\frac{3S_{k-1}}{2k(k-1)},\qquad
+S_k\le S_{k-1}\left(1+\frac{3}{k-1}+\frac{3\Delta}{2k(k-1)}\right).
+\end{equation}
+ These follow from the first budget and \(D_{kj}\ge4k(k-1)\). For
+\(K\ge1\), set \(s=K+1\) and 
+\begin{equation}
+\theta_s=q\left(\frac{s+2}{s+1}+\frac{3\Delta}{2s(s+1)}\right)
+\left(1+\frac{2}{1+E_s}\right)^L.
+\end{equation}
+ If \(\theta_s<1\), take 
+\begin{equation}
+V_{K+1}=-\frac{3Cq^s(1+E_s)^L}{2s(s-1)(1-\theta_s)} .
+\end{equation}
+ This gives a valid lower bound by the same induction. Indeed iterate
+the displayed growth bound from \(S_K\) to majorize the absolute action
+termwise. The consecutive majorant ratios are \(\theta_k\) and decrease
+in \(k\). One may choose \(K\) adaptively. When \(K=m\) this gives the terminal
+loss directly. For a lower bound only, C can instead majorize the
+negative part.
+
+There is also a uniform absolute rate with standard radial
+normalization. Set \(w=1\) for positive spin and
+\(w=\min(1,\Delta-1/2)\) for a scalar. Then \(w S_1\le 5(1+\Delta)^2\)
+by the level-two divisor bounds. Multiplication of the preceding factors
+and Euler'\(s\) product for hyperbolic sine give 
+\begin{equation}
+b_k\le\frac{k+1}{4} S_1\exp(\pi\sqrt{3\Delta/2}),\qquad k\ge2 .
+\end{equation}
+ Indeed \(1+3/(h-1)=(h+2)/(h-1)\) telescopes from \(h=2\) through
+\(k-1\) to \((k-1)k(k+1)/6\). The remaining product is at most
+\(\prod_{i\ge1}(1+3\Delta/(2i^2))\le\exp(\pi\sqrt{3\Delta/2})\). Write
+\(a=-\log r_0>0\). Using \(1+E_k\le(1+\Delta)(1+2k)\) and
+\(\pi\sqrt{3\Delta/2}\le a\Delta/2+3\pi^2/(4a)\) yields 
+\begin{equation}
+w r_0^\Delta |R_K|\le
+\frac{5C}{4}e^{3\pi^2/(4a)}
+\sup_{x\ge0}\left[(1+x)^{L+2}e^{-ax/2}\right]
+\sum_{k>K}(k+1)(1+2k)^L q^k .
+\end{equation}
+ Here \(R_K\) denotes the normalized signed tail beyond \(2K\). The
+final sum is \(O_L((K+1)^{L+1}q^{K+1})\) by comparison with the
+convergent series of \((i+1)^{L+1}q^i\). This rate is uniform over all
+allowed spins and dimensions with the stated pole and radial weights. It
+is not a relative bound for all primary dimensions. In particular the
+scalar pole cannot simply be discarded.
+
+\subsection{Infinite horizon and exact meaning of
+optimality}\label{infinite-horizon-and-exact-meaning-of-optimality}
+
+For a fixed prefix consider the class of all infinite nonnegative
+continuations obeying the first budget and the spin support at every
+subsequent level. Every finite chain extends because each later simplex
+is nonempty. One can parameterize the class by the product of compact
+spin simplices. Each finite partial action is continuous in these
+coordinates. The absolute majorant above only uses the first budget, so
+the infinite action converges uniformly on that product for each primary
+and its minimum exists. For cutoffs \(K\ge m\) with \(K\ge1\), use the
+zero terminal Bellman value as a finite approximation, without any
+positivity hypothesis. Its difference from the infinite infimum is at
+most the uniform omitted absolute sum. Indeed every infinite chain obeys
+the bound for the finite minimum minus that error, and a minimizing
+finite chain admits an extension whose action is at most that finite
+minimum plus that error. The pole-weighted uniform rate therefore
+controls the approximation to the optimal relaxed continuation as well
+as the actual block tail. The same proof applies with the first omitted
+mean fixed when \(K>m\).
+
+For the first budget an infinite optimizer may be chosen to concentrate
+each level on a single spin. Take a sequence of finite optimizers with
+each step deterministic, extend them by deterministic choices, and
+extract a diagonal subsequence constant on each finite initial segment.
+Uniform convergence makes its limit optimal. This identifies the worst
+adversary in this relaxation. It need not be a conformal multiplet or a
+crossing solution. The mean-constrained problem permits a pair of spins
+at its first step.
+
+\section{An angular moment hierarchy for a single
+family}\label{an-angular-moment-hierarchy-for-a-single-family}
+
+The two moment identities generate a nested sequence of finite linear programs. Fix a
+primary, an exact prefix through step \(m\), a terminal step \(K\) and a linear
+cost on the levels up to \(K\). Write 
+\begin{equation}
+F_k(t)=\sum_j b_{kj}P_j(1+t),\qquad
+a_h(j)=[t^h]P_j(1+t)=2^{-h}\binom jh\binom{j+h}h,\quad f_{kh}=\sum_j a_h(j)b_{kj}.
+\end{equation}
+
+At step \(k\) retain the first \(s_k\) equations
+
+\begin{equation}
+[2k(2\Delta+2k-3)-J_\ell+h(h+1)]f_{kh}+2(h+1)^2 f_{k,h+1}=R_{kh},\qquad 0\le h<s_k,
+\end{equation}
+
+with right sides defined below. Minimize the cost over nonnegative
+coefficients at the omitted levels, with \(1\le s_k\le |I_k|\).
+
+\begin{proposition}[Angular hierarchy]
+The minimum increases weakly with every rank and with
+the exact prefix if subsequent constraints are unchanged. At maximal
+ranks one obtains the exact truncated family. At arbitrary ranks there
+is a finite exact dual certificate for any valid lower bound on the
+relaxed minimum. A cost of degree \(p\) in \(J\) needs at most the first
+\(1+\max(p,\max s_k)\) angular moments per level, including the zeroth,
+provided membership in the corresponding projected spin cone is imposed.
+\end{proposition}
+
+\begin{proof} Put \(A=1+4t+2t^2\), \(B=(-4t-6t^2-2t^3)\partial_t\),
+and \(U_{-2}=U_{-1}=F_{-1}=0\). Set
+
+\begin{equation}
+U_i=(E_i A-B)F_i-E_{i-1}F_{i-1}+2A U_{i-1}-U_{i-2}.
+\end{equation}
+ Multiplying the
+rational term of the inhomogeneous generating function by its
+denominator gives
+
+\begin{equation}
+R_{kh}=[t^h]\left(4U_{k-1}+2\sum_{i=0}^{k-1} E_i F_i\right).
+\end{equation}
+ This
+uses only moments through \(h\) at earlier levels because the derivative
+coefficient vanishes at zero. The left side follows from
+\(J_j a_h(j)=h(h+1)a_h(j)+2(h+1)^2 a_{h+1}(j)\). Equivalently, the level
+coefficient matrix has entries \(a_h(j)D_{kj}\). At full rank this is an
+invertible Vandermonde change of basis times a nonsingular diagonal.
+Induction gives uniqueness including at conservation. At arbitrary rank
+the projected spin cone is generated by the columns \((a_h(j))_h\),
+exactly by definition. Dropping constraints enlarges the feasible set.
+Compactness follows recursively from the zeroth budget and positivity of
+the divisors, while the exact family is feasible.
+
+After moving the fixed prefix to the right, write the equations as
+\(Mb=b_*\) and the tail cost as \(c^T b\). A dual certificate consists
+of \(M^T y\le c\) with \(b_*^T y\) at least the proposed lower bound.
+Necessity follows by finite LP strong duality and attainment.
+Sufficiency follows by multiplication by \(b\). For rational dimensions and
+costs over the real quadratic field a maximizing basic solution after
+removal of redundant equations can be taken over that field by Gaussian
+elimination. This is pointwise. A polynomial multiplier \(y\) on a primary interval
+satisfying the inequalities gives a sufficient certificate. Pointwise
+existence does not imply polynomial existence at a prescribed degree.
+The terminal penalty above can be included with uniform constants on the
+cell.
+\end{proof}
+
+Rank one recovers the backward scalar recurrence. At rank two the later
+right sides depend on earlier angular moments. Independently minimizing
+every step at an assumed fixed mean would be invalid. The first-step
+chord test and the complete LP avoid this error.
+
+\section{Casimir continuations in other dimensions}\label{sec:dim}
+
+Here is a dimension-dependent extension of the three-dimensional
+construction. Fix integer spacetime dimension \(D\ge3\), identical
+external scalar dimensions and an orthogonal inside-outside pair of OPE
+projectors in the sense of reflection positivity. The result applies to
+any internal symmetry with positive scalar block weights after
+projection. For positive semidefinite matrices of weights one can
+instead contract with every fixed vector and require the resulting
+matrix inequality. Neither spinning external fields nor unequal external
+dimensions are covered.
+
+Write \(\nu=(D-2)/2\), \(P_j=C_j^\nu/C_j^\nu(1)\), \(J_j=j(j+D-2)\),
+\(E_k=\Delta+2k\), and \(D_{kj}=2k(2\Delta+2k-D)+J_j-J_\ell\). Define
+\(b_k=\sum b_{kj}, M_k=\sum J_j b_{kj}, S_k=\sum_{h\le k}E_h b_h\) with
+primary coefficient one. For long scalars \(\Delta>\nu\) or spinning
+\(\Delta\ge\ell+D-2\), the following identities hold at \(k>0\). 
+\begin{equation}
+\begin{aligned}
+\sum_j D_{kj}b_{kj}&=2D S_{k-1},\\
+\sum_j J_j D_{kj}b_{kj}
+&=\sum_{h<k}\left[16(D-1)(k-h)^2 E_h b_h+(16(k-h)+2D E_h)M_h\right].
+\end{aligned}
+\end{equation}
+ For the proof take the scalar Casimir of
+Hogervorst and Rychkov~\cite[Eq.~(2.21)]{hr}. Substitution \(z=4w/(1+w)^2\) and its conjugate gives the
+diagonal eigenvalue \(E(E-D)+J_j\). With \(u=r^2\), \(R=r\partial_r\),
+\(A=2\eta^2-1\), \(B=2\eta(1-\eta^2)\partial_\eta\), the inhomogeneous
+side is 
+\begin{equation}
+4u[( (A-u)R-B)/(1-2Au+u^2)+\nu R/(1-u)]g.
+\end{equation}
+ In particular the
+dimension-dependent cross term of the differential operator becomes
+\(2\nu[\eta\partial_\eta-(1+u)R/(1-u)]\) including its diagonal part. At
+\(\eta=1\) the right side is \(2D u Rg/(1-u)\). Applying
+\((D-1)\partial_\eta\) there gives the second identity by
+\((D-1)P_j'(1)=J_j\) and the series of \((1+u)/(1-u)^3\). Higher orders
+follow from the Gegenbauer equation. If \(a_h=[t^h]P_j(1+t)\), then
+
+\begin{equation}
+J_j a_h=h(h+D-2)a_h+(h+1)(2h+D-1)a_{h+1}.
+\end{equation}
+ Thus the first \(s\) moment
+rows at each level are a degree-graded polynomial basis evaluated at
+distinct \(J\), multiplied by the positive divisors. At full rank the rows
+recover all coefficients. At partial ranks the exact coefficients are
+feasible and adding rows only raises the minimum cost.
+
+For \(n=2k\) spinning unitarity gives \(D_{kj}\ge2n(n-1)\) when
+\(n\le\ell\), by \(j\ge\ell-n\). For \(n>\ell>0\) discard \(J_j\) to
+obtain \(n(n+D-4)+\ell(2n-\ell-D+2)\ge n(n-2)\), since the difference is
+\((D-2)(n-\ell)+\ell(2n-\ell)\). At \(n=2\) this lower bound is strictly
+positive for positive spin. For scalars one has
+\(D_{kj}\ge n(n-2)+2n(\Delta-\nu)\). Conserved spinning blocks solve the
+same even recurrence by uniqueness, while a scalar at the unitarity
+endpoint decouples for identical external dimensions by the null
+Laplacian.
+
+\textbf{Uniform convergence.} For a normalized cost bounded by
+\(C(1+E)^L\) let \(q=r_0^2\in(0,1)\). For \(k\ge2\) the first row yields
+
+\begin{equation}
+b_k\le D S_{k-1}/(2k(k-1)),\qquad
+ S_k/S_{k-1}\le 1+D/(k-1)+D\Delta/(2k(k-1)).
+\end{equation}
+ Bound the last ratio by
+\((1+D/(k-1))(1+D\Delta/[2(k-1)^2])\). The first product over
+\(2\le h<k\) equals \(\binom{k+D-2}{D}\). The second product is at most
+\(\exp(\pi\sqrt{D\Delta/2})\) by Euler'\(s\) product. With
+\(w=\min(1,\Delta-\nu)\) on scalars and one elsewhere,
+\(w S_1=O_D((1+\Delta)^2)\) by the first-level divisors. Absorb the
+exponential and all powers of \(\Delta\) into \(r_0^\Delta\). The
+absolute tail beyond step \(K\), weighted by \(wr_0^\Delta\), is
+consequently 
+\begin{equation}
+O_{D,L,q}\left(C(K+1)^{L+D-2}q^{K+1}\right).
+\end{equation}
+ The
+estimate applies to every nonnegative chain satisfying even just the
+first row. Hence the finite-horizon optimal signed cost with zero
+terminal value approximates the infinite first-row infimum at this rate,
+since any finite first-row chain extends by choosing one spin at each
+later level. For higher rows, extension need not hold. Instead take any
+sequence of minimizing finite chains with horizon tending to infinity
+and retained ranks eventually full at each fixed level. Each fixed
+prefix is then exactly the true one and the displayed summable bound
+forces convergence to the true cost by splitting at any fixed prefix.
+This does not establish convergence of the crossing thresholds. For
+fixed primary and horizon \(K\) there are \(O(K^2)\) nonnegative variables
+and at most as many independent rows, giving a finite LP of polynomial
+size. This count does not bound bit complexity for continuum
+certification.
+
+\subsection{Independent four-dimensional
+example}\label{independent-four-dimensional-example}
+
+For the four-dimensional free scalar correlator take the scalar exchange
+\(\phi^2\) of dimension two. Its block is proportional to
+\(z\bar z\,[k_2(z)-k_2(\bar z)]/(z-\bar z)\) with \(k_2=-\log(1-z)\).
+This follows by substitution into the four-dimensional scalar equation
+with unit leading normalization after rescaling. Indeed
+\(k_2(z)=4\sum_{m\ge0}w^{2m+1}/(2m+1)\) and
+\(z\bar z/(z-\bar z)=4w\bar w/[(w-\bar w)(1-u)]\). Dividing the
+resulting block by \(16r^2\) gives
+\(\sum_{m\ge0}u^m P_{2m}(\eta)/(1-u)\) since \(P_j=U_j/(j+1)\) in terms
+of Chebyshev polynomials of the second kind. Thus every even spin
+through \(2k\) has coefficient one at step \(k\).
+
+For \(p=(E-4)^2-1+J\) the first omitted scalar gives a negative cost,
+and all steps from two on are positive. The first row permits the
+adverse choice of weight four on spin zero at step one, giving a total
+lower bound \(3-4q>43/15\) at the symmetric radius. The second row fixes
+the two true coefficients, giving at least \(3+6q\). The code check4D.py
+verifies 480 moment identities from the explicit spectrum through step
+32 and the signed example. This is a single-block benchmark within
+free-scalar crossing, not a new four-dimensional gap bound.
+
+\section{Independent benchmark on the identical real
+scalar}\label{sec:scalar}
+
+We now optimize the crossing coefficients and Casimir multipliers
+jointly in a separate scalar crossing problem.
+
+\begin{proposition}[Identical scalar]
+In a three-dimensional unitary CFT with a unique
+vacuum and a convergent reflected scalar OPE, a normalized Hermitian
+scalar primary of dimension \(d=13/25\) has a nonidentity scalar of
+dimension strictly less than two in its self OPE. The proof uses derivatives through order seven. In the chosen functional the action on an admissible first
+omitted descendant is strictly negative.
+\end{proposition}
+
+\begin{proof} Use the variables and Legendre-leading normalization of
+the angular derivation, with no internal indices. Under exchange the
+longitudinal variable \(x\) changes sign while the transverse variable y
+contributes only even powers. The functional takes a linear combination
+of the Taylor coefficients \([x^m y^{2k}]\) with \(m\) odd, \(m+2k\le 7\).
+The factor of two in the crossing difference is removed. For
+\(X=\sqrt2 E\), \(J=j(j+1)\), write \(p(E,j)\) for its action on the raw
+monomial after dropping its positive radial factor. Explicitly the
+generating function of the jets is
+
+\begin{equation}
+[(1+x)^2-y^2]^{-d} e^{X L_+} P_j(\cosh(\sqrt2 L_-)),
+\end{equation}
+ where
+\(L_\pm=(L(x+y)\pm L(x-y))/2\), \(L(0)=0\),
+\(L'(x)=[(1+x)\sqrt{1-x}]^{-1}\). This follows by the logarithmic
+derivative of the radial coordinate and by reflection of the angular
+wave. The weight of \(J\) in \(p\) is two and the weight of \(E\) is one. Each term
+has weighted degree at most seven.
+
+Assume a scalar gap at least two. Positive spin primaries have even spin
+\(\ell\ge2\) and dimension \(D\ge\ell+1\). Thus each nonidentity state
+satisfies \(j\le E-1\), including every scalar descendant. In this
+argument spin bounds follow from the integer level bound \(j\le\ell+n\).
+The identity contributes \(p(0,0)>0\).
+
+For \(E\ge 6\), put \(E=6+t\) and \(J=sE(E-1)\) with \(t\ge0\),
+\(0\le s\le1\). All coefficients of the polynomial in \(t\) in the
+degree-three Bernstein basis of \(s\) are strictly positive. This covers the
+continuum of allowed energies and every high spin. Only scalar, spin-two
+and spin-four primaries require additional checks. Their intervals are
+\([2,6]\), \([3,6]\) and \([5,6]\), subdivided into cells of length
+\(1/2\).
+
+For a primary in one cell the only potential problem after its leading
+term lies at level two, since subsequent even levels have energy at
+least six. Let \(q=17-12\sqrt2\). Write
+\(I=\{\max(0,\ell-2),\ldots,\ell+2\}\) in steps of two and
+\(A_j=4D-2+j(j+1)-\ell(\ell+1)\). The equal-dimension angular Casimir
+equation at one gives 
+\begin{equation}
+\sum_{j\in I} A_j b_j=6D,\qquad b_j\ge0.
+\end{equation}
+ Indeed the first inhomogeneous coefficient is
+\(4[(2\eta^2-1+1/2)D-2\eta(1-\eta^2)\partial_\eta]P_\ell\) evaluated at
+one. The divisors are strictly positive even for spinning conserved
+primaries. Odd levels vanish by identical-scalar pair symmetry. Null
+states give no additional contribution.
+
+Each cell has a constant multiplier \(v\), optimized together with the jet
+coefficients. The certificate verifies strict positivity on the whole
+cell of 
+\begin{equation}
+p(D,\ell)+6Dv,\qquad q p(D+2,j)-A_j v\quad(j\in I)
+\end{equation}
+ by degree-seven Bernstein coefficients. The substitution
+\(D=a+(b-a)u\) uses \([u^i]\) powers converted with
+\(\binom mi/\binom7i\) at index \(m\). Adding the first inequality to the
+others multiplied by \(b_j\) proves positivity of the grouped action.
+Higher levels are covered by the previous energy test. The two regions
+share endpoints and no term is counted twice. Thus the sum rule with a
+strictly positive identity cannot hold.
+
+The 26 integers in scalar7\_200.json are the ten odd Taylor coefficients
+ordered by \(k\) then \(m\), followed by sixteen \(v\) values ordered by increasing
+spin and left endpoint. Their overall common scale is immaterial. Two
+further signs certify that this is a genuinely signed test. First
+\(p(4,0)<0\). For a hypothetical scalar primary at the gap \(D=2\), this
+state actually occurs with \(b_0=(2D/3)/(4D-2)=2/9\) by the constant
+harmonic of the equation above. Second, the level-two constraint
+therefore forces a strictly negative \(v\) on the first cell. This witness
+cannot be accepted by a raw statewise tail test starting immediately
+after the primary. It does not preclude a different functional passing
+such a test.
+
+An 85-decimal active-system refinement jointly solves for the ten jet
+entries and sixteen auxiliary entries. Its integer high.json vector
+proves the proposition for every \(0.519\le d\le0.521\), including both
+endpoints. Every sign row is polynomial of degree at most seven in \(d\)
+because only the external prefactor changes. The checker
+\texttt{interval.py} evaluates eight nodes \(0.520+i/1000\), with
+\(0\le i\le7\), over the quadratic field. Lagrange interpolation
+followed by the affine substitution \(i=-1+2t\) and conversion to
+degree-seven Bernstein form in \(t\) gives strictly positive coefficients
+for all rows. Nodes outside the interval are permissible for polynomial
+reconstruction. Larger symmetric radii 0.005 and 0.002 failed this
+sufficiency test. There is no optimality inference. The independent
+variant interval\_alt.py uses eight nodes inside the target interval and
+the Fourier construction.
+\end{proof}
+
+\section{What the signed relaxation
+saves}\label{what-the-signed-relaxation-saves}
+
+The order-nine functional at \(d=1\) is held fixed in this test.
+The sample contains four allowed spins in each of nine channels and seven
+offsets \(0,0.05,0.5,1,2,4,8\) from the spinning bound or scalar
+reference dimension (3 in TT and 0.50001 elsewhere). The suffix above
+level ten is already controlled. We report the smallest even tied level
+on each primary among levels zero through ten. The individual method
+tests all remaining raw states. The rank-one method uses backward
+continuation. The rank-two and rank-three refinements impose the
+additional moments only at the first omitted step. The full fixed-depth
+comparison keeps all ten levels by definition.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Method & Sum of tied levels & Maximum & Succeeded at primary alone \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fixed depth ten & 2520 & 10 & 0 tested \\
+Adaptive individual & 968 & 10 & 77 \\
+First moment row & 184 & 6 & 185 \\
+Two rows & 78 & 4 & 219 \\
+Three rows & 50 & 4 & 231 \\
+\end{longtable}
+
+For the third row take the spin variable \(X=J_j\) under the
+divisor-weighted distribution. Its first two moments \(t\) and \(h\) are fixed
+by the preceding levels. This follows by the triangular angular rows,
+since \(X^2\) is a linear combination of the first three angular basis
+polynomials. In the implementation we also have the exact level
+distribution, and use it to evaluate \(h\) directly. For a three-point
+support \(x,y,z\), integrate the Lagrange cardinal polynomial to get
+weight 
+\begin{equation}
+(h-(y+z)t+yz)/((x-y)(x-z))
+\end{equation}
+ at \(x\) and cyclically at y and \(z\).
+Test nonnegative weights only. The minimum is attained on at most three
+spins by linear dependence. Smaller supports appear by zero weights or
+are forced if fewer spins are available. Fourteen samples strictly
+improve over two rows. No point in this test failed at the maximum
+depth. The depth counts measure retained information. The diagnostic
+reconstructs the level to check its moments. The sum falls by 94.8
+percent relative to the individual test. Across three shared-host trials
+the paired times in seconds were \((36.431,41.759)\),
+\((43.837,68.947)\) and \((66.482,49.087)\). The order reversed in the
+last trial. These measurements do not establish a speedup or compare
+optimal exclusion thresholds.
+
+\section{Convergence and finite support}\label{sec:limit}
+
+Two limits enter this problem. At a fixed primary, moment rows recover
+the radial expansion. Raising the derivative cutoff instead constrains a
+measure over primaries.
+
+\subsection{No finite-order advantage from countably many
+atoms}\label{no-finite-order-advantage-from-countably-many-atoms}
+
+At fixed external dimension and jet order let A be the allowed primary
+column set in \(n\) independent rows. Any absolutely integrable positive
+combination is a conical sum of at most \(n\) actual columns, even when A is
+unbounded and the cone is not closed.
+
+Discard zero columns and absorb their norms into the measure on
+normalized directions. If the resulting mass is positive, its normalized
+mean belongs to the closed convex hull by separation. On its relative
+boundary, a proper supporting hyperplane contains almost every direction
+since the nonnegative slack has zero integral. Restrict to actual
+directions in the hyperplane and repeat in lower affine dimension. A
+relative interior mean belongs to the convex hull itself. Take a small
+surrounding simplex in the closed hull and approximate its vertices by
+finite convex combinations. The barycentric coordinates remain positive
+by continuity. Undo normalization and reduce by column dependence as
+above. This proves finite positive quadrature, without a common spin
+cutoff. This is an application of classical finite-dimensional
+convexity.
+
+\subsection{Sufficient compactness for the derivative
+limit}\label{sufficient-compactness-for-the-derivative-limit}
+
+\begin{lemma}[Compactness of positive measures]
+Suppose feasible solutions with full blocks have orders tending to
+infinity and external dimensions converging to \(d\). Remove the vacuum and
+normalize blocks with leading term \(r^\Delta\). Let \(\mu_i\) be the
+positive primary measure in one channel. Put \(w=\min(1,\Delta-1/2)\)
+for scalars and one otherwise. Assume for each channel and some
+\(r_0<R<1\), 
+\begin{equation}
+\sup_i\int R^\Delta w^{-1}d\mu_i<\infty,\qquad
+ \lim_{\epsilon\downarrow0}\sup_i\int_{0<\Delta-1/2<\epsilon}
+ R^\Delta w^{-1}d\mu_i=0.
+\end{equation}
+ Then a positive solution exists for the
+analytic crossing germ at \(d\). If the first condition holds for every \(r_0<R<1\) and the second at one such \(R\), the
+sums extend throughout the radial domain and crossing continues on the
+connected overlap.
+\end{lemma}
+
+\begin{proof} Extract locally weak limits of measures weighted by
+\(R^\Delta/w\). At bounded dimension only finitely many spins are
+allowed. Tightness at the scalar boundary excludes spurious pole mass.
+Keep the identity fixed. Choose \(r_0<R'<R\) and bound both complex
+radial variables in modulus by \(R'\) in a neighborhood of the symmetric
+point. The Fourier expansion of the angular polynomial has nonnegative
+coefficients summing to one. Both powers \((E\pm m)/2\) are nonnegative
+for \(|m|\le j\le E\). Each state is therefore bounded by \((R')^E\).
+The first moment identity and product estimate in the signed-tail proof
+bound the block divided by \(R^\Delta/w\) by
+
+\begin{equation}
+C_{R'}(1+\Delta)^2 e^{\pi\sqrt{3\Delta/2}}(R'/R)^\Delta.
+\end{equation}
+ Indeed the
+\(k\) sum is bounded by a constant times \(\sum_{k\ge0}(1+k)(R')^{2k}\)
+after including the first two terms. This majorant decays at infinity.
+Local continuity follows from the recurrence and uniform convergence,
+including at spinning conservation. External prefactors are bounded on a
+smaller neighborhood. Cauchy estimates bound the error for every fixed
+derivative there. Cut off large dimensions and the pole, pass to weak
+limits on compact sets, then lift the cutoffs. Every jet equation
+eventually holds and survives the limit. Analyticity proves the
+assertion. For all \(R\) use a diagonal subsequence with \(R\) increasing to
+one. This suffices for equality of the limiting derivative infimum with
+the full crossing infimum at the same lower cutoff when applied to a
+minimizing sequence. We have no such uniform estimates for the computed
+supports at increasing orders. Higher-point consistency remains
+separate.
+\end{proof}
+
+\subsection{Semi-infinite weak
+duality}\label{semi-infinite-weak-duality}
+
+At each primary retain an exact prefix through step \(m\) and impose any
+finite collection of moment rows at later steps. Move the known prefix
+to the right-hand side. Let the raw cost be \(q^k p_{kj}\) at step \(k\). A
+certified terminal loss \(a S_K\) at horizon \(K\) contributes the constant
+\(-aS_m\) and shifts each later cost by \(-a E_k\). Call this shifted
+cost \(c\).~A multiplier y with \(M^T y\le c\) and
+
+\begin{equation}
+\mathrm{prefix}-a S_m + b_*^T y\ge0
+\end{equation}
+ suffices by multiplying with
+nonnegative weights. A positive terminal region permits \(a=0\). No
+strong duality in infinite dimension is required. One verifies
+positivity on each block before summing by OPE convergence. Adding
+moment rows preserves certificates by extending y by zero. With zero
+terminal loss, raw nonnegativity plus a positive prefix suffices with
+zero multiplier. New horizons with different absolute terminal penalties
+need not give ordered estimates unless one keeps their maximum. The
+exact omitted level is counted once. Level-dependent radial and mixed
+moments follow by multiplying these finite equalities by powers of
+energy before summation. No independent quartic Casimir constraint is
+used.
+
+\section{Implications for four-flavor
+QED}\label{implications-for-four-flavor-qed}
+
+For the kagome interpretation use the symmetry action of Song et al.~\cite[App.~D, Eq.~(D4) of the preprint]{song}. In the corresponding basis take the
+symmetric tensor proportional to
+\(\operatorname{diag}(\omega,1,\omega^2,0,0,0)\) with
+\(\omega=e^{2\pi i/3}\). It is traceless. A nonzero equivariant map from
+the irreducible TT representation to a scalar eigenspace is injective,
+so this direction survives projection. Combining it with its conjugate
+gives the allowed Hermitian perturbation under the specified microscopic
+action. The theorem does not assign a microscopic action to every unseen
+monopole.
+
+Karthik and Narayanan~\cite{kn}, Eqs.
+(7)--(12), use an imposed flux-pair background and partition function
+ratio on a periodic box. The conversion to physical units assumes
+multiplicative renormalization, and their scaling fit neglects
+higher-dimensional overlaps and higher finite-size corrections. Their
+Eqs. (20)--(21) report 1.28(26) and 3.73(34), with 3.65(21) upon
+shifting a fit cut. The estimator does not establish a unique endpoint
+\(SO(6)\) representation. A traced pair can be invariant even when its
+endpoints transform nontrivially. Flux two fixes the diagonal central
+sign, leaving the singlet, adjoint and symmetric traceless flavor
+sectors among the possibilities. The zero-mode scalar assignment alone
+cannot classify the interacting correlator. A continuum spin projection,
+flavor character projection and nonzero overlap test with the
+two-monopole TT source would test the correspondence.
+
+\subsection{A projected trace alternative to an assumed external
+dimension}\label{a-projected-trace-alternative-to-an-assumed-external-dimension}
+
+Let \(H\) be the exact unit-sphere Hamiltonian with vacuum energy
+subtracted. Assume a discrete finite-multiplicity spectrum with
+trace-class heat kernel. Let \(P\) project onto the scalar charge-one six.
+It can be obtained by Haar integrals of the three commuting symmetries
+with conjugate characters times dimensions, with charge and flavor
+combined so the quotient acts consistently. For \(\beta,\delta>0\) set
+\(Z_P(\beta)=\operatorname{Tr}(P e^{-\beta H})\). If \(Z_P(\beta)>0\)
+and calibrated bounds imply
+
+\begin{equation}
+Z_P(\beta+\delta)\ge e^{-d_c\delta} Z_P(\beta),
+\end{equation}
+ where \(d_c<2\) is a
+certified external endpoint, then a primary in \(P\) has energy at most
+\(d_c\). Indeed this ratio is a positive weighted average of
+\(e^{-\delta E}\) and is bounded above by the lowest state'\(s\) value. That
+state cannot be a scalar descendant at these energies because scalar
+primaries first return to spin zero at level two and spinning ancestors
+obey spinning unitarity. The exclusion then applies if that external
+multiplet has the required microscopic action. For a particular symmetry
+implementation one must also project onto that action or show it for the
+low state. Any positive source with support in \(P\) works for the upper
+bound. No overlap with the absolute lowest state need be assumed. Vacuum
+subtraction and finite-volume, regulator and radius errors must be
+bounded.
+
+For the opposite direction let \(P\) project on the \textbf{entire} scalar
+charge-two flavor \(\mathbf{20}'\) space of one sign. If
+\(Z_P(\beta)<20e^{-3\beta}\) even once, then every such scalar has
+dimension above three, since one low multiplet would contribute at least
+that much. A normalized two-point source generally cannot replace this
+trace because arbitrarily small overlaps evade the test. A sufficient
+trial-state inequality in the other direction would be a normalized
+projected energy strictly below three, but here a scalar descendant of a
+lower scalar also implies a low primary of the same charges. A spinning
+ancestor cannot reach a scalar below three. These implications do not
+give an effective measurement without independent continuum bounds. The
+flat periodic lattice ratio is not the projected spherical heat trace.
+
+Anomaly matching, central signs and Ward normalizations do not supply
+these absolute traces. Unprojected sphere free energy is not a
+fixed-charge energy difference. A variational upper energy also needs a
+vacuum lower bound. Inferring a full lower bound from mixed correlators
+would require a separate argument for invisible operators. No controlled
+four-flavor bound on the large-flavor remainder was identified.
+
+\section{Discussion}\label{discussion}
+
+The full-block solutions at \(d=1.105\) show precisely why a more
+accurate descendant approximation alone cannot settle the gap at order
+thirteen. Theorem~\ref{th:C} establishes a related obstruction at every finite
+order near the generalized free gap. Its margin depends on the order, so
+it gives no all-order counterexample. Determining whether the physical
+monopole is relevant, marginal or irrelevant requires further dynamical
+information, such as a controlled bound on \(d\) or a
+representation-resolved measurement of the charge-two spectrum~\cite{kn}.
+\subsection*{Data and contributions}
+The companion repository contains the integer certificates, two implementations of the main sign tests and the full-block error checks. The numerical searches supplied candidates. The sign and contraction inequalities use integer and rational arithmetic.
+
+Hyungyu Kim selected the problem, set the research and comparison objectives, and specified the adversarial checks. AI assistants developed the derivations, implemented and ran the searches and verification programs, and drafted the manuscript. The independent implementations were checked within the same AI-assisted workflow. No separate human reproduction is claimed.
+
+\begingroup\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

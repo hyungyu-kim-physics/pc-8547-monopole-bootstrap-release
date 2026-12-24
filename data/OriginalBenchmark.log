@@ -1,0 +1,10 @@
+scalar_check.py 3.48 9088 433
+PASS 7 13/25 2 negative action at 4 0 checks 482
+scalar_alt.py 5.835 10112 433
+FOURIER PASS 13/25 2 7
+R5 36.431 10368 3965
+R6 41.759 10368 4483
+sum max zero 968 10 77
+sum max zero 184 6 185
+sum max zero 78 4 219
+sum max zero 50 4 231

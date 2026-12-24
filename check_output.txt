@@ -1,0 +1,472 @@
+Crossing involution and ranks 4,5 verified
+140 coefficientwise fixed-spin limits through angular order 12
+78 leading spin polynomial checks passed
+=== alternate ===
+Thu Dec 24 12:37:36 UTC 2026
+PASS full primal alternate 1.105 11 2.5896933175308208e-17
+PASS full primal alternate 1.105 13 3.965493316208816e-13
+PASS full primal alternate 1.095 13 1.6441693971030042e-12
+PASS full primal alternate 1.07 11 2.6566627447480097e-17
+SUCCESS alternate
+exit=0
+Thu Dec 24 12:41:32 UTC 2026
+=== audit ===
+primary counts [(0, 23), (1, 27), (2, 27), (3, 31), (4, 28), (5, 28), (6, 29), (7, 30), (8, 29)] TT 3
+prior/base/move1.0 19/20 1
+prior/base/path1.01 1 101/100
+prior/base/path1.02 101/100 51/50
+prior/base/move1.03 51/50 103/100
+prior/base/move1.05 103/100 21/20
+prior/base/slope13_1.06_1.05 21/20 53/50
+prior/base/slope13_1.06_1.06038 53/50 53019/50000
+prior/work/witness19_1.085_1.06038 53019/50000 217/200
+work/extend 217/200 4351/4000
+Audit PASS
+=== fourier ===
+Thu Dec 24 12:37:36 UTC 2026
+extend.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+1 branch 0 1798116384.501093
+1 branch 2 1798116392.0113854
+1 branch 4 1798116399.828543
+1 branch 6 1798116406.3483894
+1 branch 8 1798116408.939522
+1 branch 10 1798116410.8706846
+1 branch 12 1798116414.7405355
+PASS signed extend.json 1
+SUCCESS fourier
+exit=0
+Thu Dec 24 12:46:54 UTC 2026
+=== legacy ===
+TT weight lower 0.0031474441335616337
+exact 1165636148763737799271306718273471303262288749328988636918579200000000000000000000000000000000000000000000000000000000000000000000000000000000/370343713597454441964962954203488731529090628600524139847448268580396684096079302711036956354562584769070825743960676000215134959267335750754973
+tail ratio 3214222.2066997187
+best0.91.json 91/100 29999/10000 17 6 PASS
+best0.91.json 91/100 29999/10000 Sturm PASS
+0 rational enclosure PASS
+1 rational enclosure PASS
+2 rational enclosure PASS
+3 rational enclosure PASS
+4 rational enclosure PASS
+5 rational enclosure PASS
+6 rational enclosure PASS
+7 rational enclosure PASS
+8 rational enclosure PASS
+sample 0
+sample 1
+sample 2
+sample 3
+sample 4
+sample 5
+sample 6
+sample 7
+sample 8
+sample 9
+sample 10
+sample 11
+sample 12
+sample 13
+sample 14
+sample 15
+sample 16
+sample 17
+sample 18
+sample 19
+sample 20
+sample 21
+sample 22
+sample 23
+sample 24
+sample 25
+(0, 'id') PASS
+(0, 0) PASS
+(0, 2) PASS
+(0, 4) PASS
+(0, 6) PASS
+(1, 0) PASS
+(1, 2) PASS
+(1, 4) PASS
+(1, 6) PASS
+(2, 1) PASS
+(2, 3) PASS
+(2, 5) PASS
+(2, 7) PASS
+(3, 0) PASS
+(3, 2) PASS
+(3, 4) PASS
+(3, 6) PASS
+(4, 0) PASS
+(4, 2) PASS
+(4, 4) PASS
+(4, 6) PASS
+(5, 1) PASS
+(5, 3) PASS
+(5, 5) PASS
+(5, 7) PASS
+(6, 1) PASS
+(6, 3) PASS
+(6, 5) PASS
+(6, 7) PASS
+(7, 1) PASS
+(7, 3) PASS
+(7, 5) PASS
+(7, 7) PASS
+(8, 0) PASS
+(8, 2) PASS
+(8, 4) PASS
+(8, 6) PASS
+SUCCESS
+=== nine ===
+Thu Dec 24 12:37:36 UTC 2026
+Shape and interval endpoints passed
+primal5.py Primal9.json
+rank 135 error 2.6445825521392447e-07 residual 1.218970326075156e-09
+altprimal.py Primal9.json
+PASS exact primal at d=1.06038, contraction plus correction below 1e-4
+complete.py P1028.json
+C,tail,e,z 2338.5558973322727 5.738476663730331e-19 0.027364307480841312 0.027364614015880664
+PASS full blocks, jet 9 1.028
+complete.py P103.json
+C,tail,e,z 2347.304422552077 4.058739142810304e-19 0.0020189291260917903 0.002018997811564826
+PASS full blocks, jet 9 1.03
+complete.py Primal9.json
+C,tail,e,z 2483.586581795514 3.862948678113523e-19 0.004382765783979007 0.0016340836691250535
+PASS full blocks, jet 9 1.06038
+fullalt.py P1028.json
+PASS full primal alternate 1.028 3.962919028729971e-13
+fullalt.py P103.json
+PASS full primal alternate 1.03 2.81370645970773e-13
+fullalt.py Primal9.json
+PASS full primal alternate 1.06038 2.8337846524238133e-13
+PASS primal
+SUCCESS nine
+exit=0
+Thu Dec 24 12:47:54 UTC 2026
+=== positive ===
+Thu Dec 24 12:37:36 UTC 2026
+11 221/200 189 norm,tail,e,z 11394.389353952673 6.864408277300017e-24 8.914943835195422e-12 0.3858565795259499
+PASS 1798115916.7146988
+11 107/100 189 norm,tail,e,z 10570.742499286087 7.591330967870552e-24 5.535091349492541e-12 0.0013015858866242424
+PASS 1798115982.549597
+13 221/200 252 norm,tail,e,z 52958.74271678331 2.268195001002228e-20 1.7685903920530924e-07 0.0034743024653351596
+PASS 1798116087.1897051
+13 219/200 252 norm,tail,e,z 51829.87693397422 9.61406238651962e-20 1.2303717844845196e-06 0.016745566711250496
+PASS 1798116129.948714
+P11 1140000
+P11a 690000
+P13 1473000
+P13a 2470000
+SUCCESS positive
+exit=0
+Thu Dec 24 12:42:10 UTC 2026
+=== primary ===
+Thu Dec 24 12:37:36 UTC 2026
+extend.json
+0 4
+1 4
+2 4
+3 4
+4 4
+5 4
+6 4
+7 4
+8 4
+PASS
+0 branch 0 1798116242.098312
+0 branch 2 1798116245.3417356
+0 branch 4 1798116247.5461516
+0 branch 6 1798116248.6751628
+0 branch 8 1798116250.0907803
+0 branch 10 1798116252.4031086
+0 branch 12 1798116254.9665399
+PASS signed extend.json 0
+SUCCESS primary
+exit=0
+Thu Dec 24 12:44:15 UTC 2026
+=== prior ===
+Thu Dec 24 12:37:36 UTC 2026
+Shape and interval endpoints passed
+../base/verify.py
+axis93.json 0 0 8
+axis93.json 1 0 6
+axis93.json 2 0 8
+axis93.json 3 0 8
+axis93.json 4 0 8
+axis93.json 5 7 7
+axis93.json 6 11 10
+axis93.json 7 5 6
+axis93.json 8 0 9
+0 11
+1 6
+2 7
+3 7
+4 7
+5 8
+6 9
+7 7
+8 7
+transportB0.95.json PASS
+partial lower bound, floored 175873
+PASS including infinite tail
+move1.0.json
+0 3
+1 2
+2 2
+3 4
+4 3
+5 3
+6 3
+7 2
+8 3
+PASS
+path1.01.json
+0 3
+1 2
+2 2
+3 4
+4 3
+5 3
+6 3
+7 2
+8 3
+PASS
+path1.02.json
+0 4
+1 4
+2 4
+3 4
+4 4
+5 4
+6 4
+7 3
+8 4
+PASS
+move1.03.json
+0 3
+1 2
+2 3
+3 4
+4 4
+5 3
+6 3
+7 3
+8 3
+PASS
+move1.05.json
+0 3
+1 3
+2 3
+3 4
+4 3
+5 3
+6 3
+7 3
+8 3
+PASS
+slope13_1.06_1.05.json
+0 4
+1 4
+2 4
+3 4
+4 4
+5 3
+6 4
+7 3
+8 4
+PASS
+slope13_1.06_1.06038.json
+0 4
+1 4
+2 4
+3 4
+4 4
+5 3
+6 4
+7 3
+8 4
+PASS
+Coverage and TT refinement passed.
+../base/verify.py second
+move1.0.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+path1.01.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+path1.02.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+move1.03.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+move1.05.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+slope13_1.06_1.05.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+slope13_1.06_1.06038.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+Coverage and TT refinement passed.
+LitTest.py
+delta permutation and projector tests 2
+delta permutation and projector tests 6
+two recurrences and positivity at 30 rational samples passed
+move1.0 identity and adverse sign reversal passed
+path1.01 identity and adverse sign reversal passed
+path1.02 identity and adverse sign reversal passed
+move1.03 identity and adverse sign reversal passed
+move1.05 identity and adverse sign reversal passed
+slope13_1.06_1.05 identity and adverse sign reversal passed
+slope13_1.06_1.06038 identity and adverse sign reversal passed
+angular_flow.py
+10 455
+12 546
+14 637
+16 728
+20 910
+24 1092
+32 1456
+PASS base checks
+SUCCESS prior
+exit=0
+Thu Dec 24 12:47:22 UTC 2026
+=== prior1 ===
+Thu Dec 24 12:37:36 UTC 2026
+witness19_1.085_1.06038.json
+0 4
+1 4
+2 4
+3 4
+4 4
+5 4
+6 4
+7 4
+8 4
+PASS
+SUCCESS prior1
+exit=0
+Thu Dec 24 12:43:45 UTC 2026
+=== prior2 ===
+Thu Dec 24 12:37:36 UTC 2026
+witness19_1.085_1.06038.json
+0
+1
+2
+3
+4
+5
+6
+7
+8
+PASS
+SUCCESS prior2
+exit=0
+Thu Dec 24 12:46:03 UTC 2026
+=== signed ===
+Thu Dec 24 12:37:36 UTC 2026
+. -S check4D.py
+D=4 exact angular moment checks 480
+PASS. One budget lower bound 43/15, two budgets lower bound 3+6q.
+signed -S interval.py
+node 0
+node 1
+node 2
+node 3
+node 4
+node 5
+node 6
+node 7
+radius 5 thousandths False
+radius 2 thousandths False
+radius 1 thousandths True
+signed -S interval_alt.py
+node 0
+node 1
+node 2
+node 3
+node 4
+node 5
+node 6
+node 7
+PASS alternate interval
+PASS shape signed
+scalar_check.py 5.242 10112 433
+PASS 7 13/25 2 negative action at 4 0 checks 482
+scalar_alt.py 3.904 10112 433
+FOURIER PASS 13/25 2 7
+R5 43.837 10368 3965
+R6 68.947 10368 4483
+sum max zero 968 10 77
+sum max zero 184 6 185
+sum max zero 78 4 219
+sum max zero 50 4 231
+SUCCESS signed
+exit=0
+Thu Dec 24 12:40:47 UTC 2026

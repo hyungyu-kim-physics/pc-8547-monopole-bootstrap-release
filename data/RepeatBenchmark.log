@@ -1,0 +1,40 @@
+Thu Dec 24 12:49:37 UTC 2026
+. -S check4D.py
+D=4 exact angular moment checks 480
+PASS. One budget lower bound 43/15, two budgets lower bound 3+6q.
+signed -S interval.py
+node 0
+node 1
+node 2
+node 3
+node 4
+node 5
+node 6
+node 7
+radius 5 thousandths False
+radius 2 thousandths False
+radius 1 thousandths True
+signed -S interval_alt.py
+node 0
+node 1
+node 2
+node 3
+node 4
+node 5
+node 6
+node 7
+PASS alternate interval
+PASS shape signed
+scalar_check.py 7.13 10112 433
+PASS 7 13/25 2 negative action at 4 0 checks 482
+scalar_alt.py 4.874 10112 433
+FOURIER PASS 13/25 2 7
+R5 66.482 10368 3965
+R6 49.087 10368 4483
+sum max zero 968 10 77
+sum max zero 184 6 185
+sum max zero 78 4 219
+sum max zero 50 4 231
+SUCCESS signed
+PASS signed
+Thu Dec 24 12:53:13 UTC 2026
